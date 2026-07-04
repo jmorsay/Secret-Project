@@ -1,0 +1,33 @@
+import { NextRequest } from "next/server";
+import { ApiError } from "@/lib/errors";
+
+type Bucket = {
+  count: number;
+  resetAt: number;
+};
+
+const buckets = new Map<string, Bucket>();
+
+export function clientIp(request: NextRequest) {
+  return (
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "local"
+  );
+}
+
+export function enforceRateLimit(request: NextRequest, scope: string, limit = 60, windowMs = 60_000) {
+  const key = `${scope}:${clientIp(request)}`;
+  const now = Date.now();
+  const existing = buckets.get(key);
+
+  if (!existing || existing.resetAt <= now) {
+    buckets.set(key, { count: 1, resetAt: now + windowMs });
+    return;
+  }
+
+  existing.count += 1;
+  if (existing.count > limit) {
+    throw new ApiError(429, "Too many requests. Please try again shortly.", "rate_limited");
+  }
+}

@@ -1,0 +1,365 @@
+import { PrismaClient, Role, VerificationProvider, VerificationStatus } from "@prisma/client";
+import { hash } from "bcryptjs";
+
+const prisma = new PrismaClient();
+
+async function main() {
+  const passwordHash = await hash("Password12345!", 12);
+
+  await prisma.auditLog.deleteMany();
+  await prisma.contentReport.deleteMany();
+  await prisma.savedJob.deleteMany();
+  await prisma.jobApplication.deleteMany();
+  await prisma.jobSkill.deleteMany();
+  await prisma.job.deleteMany();
+  await prisma.companyMember.deleteMany();
+  await prisma.company.deleteMany();
+  await prisma.message.deleteMany();
+  await prisma.messageThreadMember.deleteMany();
+  await prisma.messageThread.deleteMany();
+  await prisma.postShare.deleteMany();
+  await prisma.postLike.deleteMany();
+  await prisma.comment.deleteMany();
+  await prisma.post.deleteMany();
+  await prisma.connection.deleteMany();
+  await prisma.follow.deleteMany();
+  await prisma.userSkill.deleteMany();
+  await prisma.skill.deleteMany();
+  await prisma.education.deleteMany();
+  await prisma.workExperience.deleteMany();
+  await prisma.fileAsset.deleteMany();
+  await prisma.identityVerification.deleteMany();
+  await prisma.profile.deleteMany();
+  await prisma.session.deleteMany();
+  await prisma.account.deleteMany();
+  await prisma.verificationToken.deleteMany();
+  await prisma.user.deleteMany();
+
+  const [typescript, recruiting, compliance, design, data] = await Promise.all(
+    ["TypeScript", "Recruiting", "Immigration compliance", "Product design", "Data analytics"].map((name) =>
+      prisma.skill.create({ data: { name } })
+    )
+  );
+
+  const admin = await prisma.user.create({
+    data: {
+      name: "Avery Admin",
+      email: "admin@example.com",
+      emailVerified: new Date(),
+      passwordHash,
+      role: Role.ADMIN,
+      image: "https://i.pravatar.cc/160?img=12",
+      profile: {
+        create: {
+          headline: "Trust and safety lead",
+          bio: "Keeps the verification workflow honest and lightweight.",
+          country: "United States",
+          city: "New York",
+          citizenshipDeclarations: "United States",
+          publicAt: new Date(),
+          workAuthorization: "self-declared work authorization: United States"
+        }
+      },
+      identity: {
+        create: {
+          provider: VerificationProvider.MOCK,
+          providerReference: "seed-admin-verification",
+          status: VerificationStatus.VERIFIED,
+          citizenshipCountry: "United States",
+          citizenshipVerified: true,
+          documentDeletedAt: new Date(),
+          reviewedAt: new Date(),
+          dataMinimizedAt: new Date()
+        }
+      }
+    }
+  });
+
+  const maya = await prisma.user.create({
+    data: {
+      name: "Maya Chen",
+      email: "maya@example.com",
+      emailVerified: new Date(),
+      passwordHash,
+      role: Role.PROFESSIONAL,
+      image: "https://i.pravatar.cc/160?img=32",
+      profile: {
+        create: {
+          headline: "Senior frontend engineer",
+          bio: "Builds accessible web platforms for global teams.",
+          country: "Canada",
+          city: "Toronto",
+          citizenshipDeclarations: "Canada",
+          publicAt: new Date(),
+          workAuthorization: "self-declared work authorization: Canada, seeking sponsorship in United States"
+        }
+      },
+      identity: {
+        create: {
+          provider: VerificationProvider.MOCK,
+          providerReference: "seed-maya-verification",
+          status: VerificationStatus.VERIFIED,
+          citizenshipCountry: "Canada",
+          citizenshipVerified: true,
+          documentDeletedAt: new Date(),
+          reviewedAt: new Date(),
+          dataMinimizedAt: new Date()
+        }
+      },
+      skills: { create: [{ skillId: typescript.id }, { skillId: design.id }] },
+      education: { create: [{ school: "University of Waterloo", degree: "BASc", field: "Software Engineering" }] },
+      experience: { create: [{ company: "Northstar Labs", title: "Senior frontend engineer", current: true }] }
+    }
+  });
+
+  const diego = await prisma.user.create({
+    data: {
+      name: "Diego Alvarez",
+      email: "diego@example.com",
+      emailVerified: new Date(),
+      passwordHash,
+      role: Role.PROFESSIONAL,
+      image: "https://i.pravatar.cc/160?img=15",
+      profile: {
+        create: {
+          headline: "Data analyst",
+          bio: "Turns hiring and marketplace data into practical decisions.",
+          country: "Argentina",
+          city: "Buenos Aires",
+          citizenshipDeclarations: "Argentina",
+          publicAt: new Date(),
+          workAuthorization: "self-declared work authorization: Argentina, seeking sponsorship in Canada"
+        }
+      },
+      identity: {
+        create: {
+          provider: VerificationProvider.MOCK,
+          providerReference: "seed-diego-verification",
+          status: VerificationStatus.VERIFIED,
+          citizenshipCountry: "Argentina",
+          citizenshipVerified: true,
+          documentDeletedAt: new Date(),
+          reviewedAt: new Date(),
+          dataMinimizedAt: new Date()
+        }
+      },
+      skills: { create: [{ skillId: data.id }, { skillId: compliance.id }] }
+    }
+  });
+
+  const recruiter = await prisma.user.create({
+    data: {
+      name: "Priya Shah",
+      email: "recruiter@example.com",
+      emailVerified: new Date(),
+      passwordHash,
+      role: Role.RECRUITER,
+      image: "https://i.pravatar.cc/160?img=47",
+      profile: {
+        create: {
+          headline: "Technical recruiter",
+          bio: "Finds verified cross-border engineering talent.",
+          country: "United Kingdom",
+          city: "London",
+          citizenshipDeclarations: "United Kingdom",
+          publicAt: new Date(),
+          workAuthorization: "self-declared work authorization: United Kingdom"
+        }
+      },
+      identity: {
+        create: {
+          provider: VerificationProvider.MOCK,
+          providerReference: "seed-priya-verification",
+          status: VerificationStatus.VERIFIED,
+          citizenshipCountry: "United Kingdom",
+          citizenshipVerified: true,
+          documentDeletedAt: new Date(),
+          reviewedAt: new Date(),
+          dataMinimizedAt: new Date()
+        }
+      },
+      skills: { create: [{ skillId: recruiting.id }, { skillId: compliance.id }] }
+    }
+  });
+
+  const employer = await prisma.user.create({
+    data: {
+      name: "Jordan Rivera",
+      email: "employer@example.com",
+      emailVerified: new Date(),
+      passwordHash,
+      role: Role.EMPLOYER,
+      image: "https://i.pravatar.cc/160?img=5",
+      profile: {
+        create: {
+          headline: "People operations manager",
+          bio: "Hiring verified professionals for distributed product teams.",
+          country: "United States",
+          city: "Austin",
+          citizenshipDeclarations: "United States",
+          publicAt: new Date(),
+          workAuthorization: "self-declared work authorization: United States"
+        }
+      },
+      identity: {
+        create: {
+          provider: VerificationProvider.MOCK,
+          providerReference: "seed-jordan-verification",
+          status: VerificationStatus.VERIFIED,
+          citizenshipCountry: "United States",
+          citizenshipVerified: true,
+          documentDeletedAt: new Date(),
+          reviewedAt: new Date(),
+          dataMinimizedAt: new Date()
+        }
+      }
+    }
+  });
+
+  const pending = await prisma.user.create({
+    data: {
+      name: "Sam Pending",
+      email: "pending@example.com",
+      emailVerified: new Date(),
+      passwordHash,
+      role: Role.PROFESSIONAL,
+      profile: {
+        create: {
+          headline: "Backend developer",
+          bio: "This profile is intentionally private until verification succeeds.",
+          country: "Brazil",
+          city: "Sao Paulo",
+          citizenshipDeclarations: "Brazil",
+          workAuthorization: "self-declared work authorization: Brazil, seeking sponsorship in United States"
+        }
+      },
+      identity: {
+        create: {
+          provider: VerificationProvider.MOCK,
+          providerReference: "seed-pending-verification",
+          status: VerificationStatus.PENDING,
+          citizenshipCountry: "Brazil",
+          citizenshipVerified: false,
+          documentDeletedAt: new Date(),
+          dataMinimizedAt: new Date()
+        }
+      },
+      skills: { create: [{ skillId: typescript.id }] }
+    }
+  });
+
+  const company = await prisma.company.create({
+    data: {
+      name: "Atlas Talent",
+      slug: "atlas-talent",
+      website: "https://example.com",
+      description: "A verified employer hiring distributed product and engineering teams.",
+      headquartersCountry: "United States",
+      verificationStatus: "VERIFIED",
+      verifiedAt: new Date(),
+      members: {
+        create: [
+          { userId: employer.id, role: Role.EMPLOYER },
+          { userId: recruiter.id, role: Role.RECRUITER }
+        ]
+      }
+    }
+  });
+
+  const job = await prisma.job.create({
+    data: {
+      companyId: company.id,
+      postedById: employer.id,
+      title: "Senior Product Engineer",
+      description:
+        "Lead implementation of trusted hiring workflows, profile systems, and secure employer dashboards.",
+      country: "United States",
+      city: "Remote",
+      workplaceType: "REMOTE",
+      visaSponsorship: true,
+      workAuthorizationNote: "Employer-declared sponsorship availability; candidates remain responsible for legal review.",
+      publishedAt: new Date(),
+      skills: { create: [{ skillId: typescript.id }, { skillId: compliance.id }] }
+    }
+  });
+
+  await prisma.jobApplication.create({
+    data: {
+      jobId: job.id,
+      applicantId: maya.id,
+      coverLetter: "I have built secure React and TypeScript platforms for regulated teams."
+    }
+  });
+
+  await prisma.connection.create({
+    data: { requesterId: maya.id, recipientId: diego.id, status: "ACCEPTED", respondedAt: new Date() }
+  });
+
+  await prisma.follow.create({ data: { followerId: recruiter.id, followingId: maya.id } });
+
+  await prisma.post.createMany({
+    data: [
+      {
+        authorId: maya.id,
+        body: "Just shipped a privacy-focused profile workflow where verification unlocks public visibility.",
+        visibility: "PUBLIC"
+      },
+      {
+        authorId: recruiter.id,
+        body: "Hiring teams: verified citizenship helps narrow eligibility, but visa and work authorization claims still need employer-side review.",
+        visibility: "PUBLIC"
+      }
+    ]
+  });
+
+  const thread = await prisma.messageThread.create({
+    data: {
+      members: { create: [{ userId: recruiter.id }, { userId: maya.id }] },
+      messages: {
+        create: {
+          senderId: recruiter.id,
+          body: "Your verified profile looks like a strong fit for our product engineering role."
+        }
+      }
+    }
+  });
+
+  await prisma.messageThread.update({ where: { id: thread.id }, data: { updatedAt: new Date() } });
+
+  await prisma.auditLog.createMany({
+    data: [
+      {
+        actorId: admin.id,
+        subjectUserId: maya.id,
+        action: "IDENTITY_VERIFICATION_COMPLETED",
+        entityType: "IdentityVerification",
+        metadata: { seeded: true, documentsRetained: false }
+      },
+      {
+        actorId: admin.id,
+        subjectUserId: pending.id,
+        action: "IDENTITY_VERIFICATION_PENDING",
+        entityType: "IdentityVerification",
+        metadata: { seeded: true, documentsRetained: false }
+      },
+      {
+        actorId: admin.id,
+        companyId: company.id,
+        action: "COMPANY_VERIFIED",
+        entityType: "Company",
+        metadata: { seeded: true }
+      }
+    ]
+  });
+
+  console.info("Seed complete. Login with admin@example.com, employer@example.com, recruiter@example.com, or maya@example.com. Password: Password12345!");
+}
+
+main()
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
