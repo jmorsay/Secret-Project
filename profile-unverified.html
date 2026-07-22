@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unverified account · BelugaJobs</title>
+<meta name="description" content="BelugaJobs — the work platform where every account is identity-verified, every employer is verified, and every job posting has a transparent Intent Score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A66C2'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%90%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/[email protected]/dist/tabler-icons.min.css">
+<style>
+  html{scroll-behavior:smooth}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  :focus-visible{outline:2px solid #0A66C2;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F3F2EF;color:#191919;font-size:14px}
+.nav{background:#fff;border-bottom:1px solid #e0e0e0;padding:0 16px;display:flex;align-items:center;gap:8px;height:52px}
+.nav-logo{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#0A66C2;margin-right:8px}
+.nav-logo-mark{width:30px;height:30px;border-radius:8px;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.nav-search{flex:1;max-width:220px;background:#EEF3F8;border:1px solid #dce6f1;border-radius:4px;padding:6px 10px;font-size:13px;color:#666;display:flex;align-items:center;gap:6px}
+.nav-search i{font-size:15px;color:#666}
+.nav-tabs{display:flex;margin-left:auto}
+.ntab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 12px;height:52px;font-size:11px;color:#666;cursor:pointer;border-bottom:2px solid transparent;min-width:60px}
+.ntab i{font-size:20px}
+.ntab.active{color:#191919;border-bottom-color:#191919}
+.nbadge{background:#C60C30;color:#fff;font-size:9px;border-radius:8px;padding:1px 4px;margin-left:2px;vertical-align:top}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:#C0DD97;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#27500A;cursor:pointer}
+.page{max-width:860px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 280px;gap:10px;align-items:start}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;margin-bottom:10px}
+.cover{height:130px;background:#9A9890;position:relative;overflow:hidden}
+.cover-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.cover-lock i{font-size:30px;color:rgba(255,255,255,.4)}
+.profile-top{padding:0 20px 14px}
+.avatar-wrap{position:relative;width:90px;height:90px;margin-top:-45px;margin-bottom:8px}
+.avatar-circle{width:90px;height:90px;border-radius:50%;background:#fff;border:3px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.avatar-inner{width:84px;height:84px;border-radius:50%;background:#D8D6CF;display:flex;align-items:center;justify-content:center;color:#9A9890}
+.avatar-inner i{font-size:46px}
+.name-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
+.pname{font-size:20px;font-weight:600;color:#191919}
+.xid{width:21px;height:21px;border-radius:50%;background:#C0392B;display:flex;align-items:center;justify-content:center}
+.xid i{font-size:11px;color:#fff}
+.unverified-tag{font-size:11px;font-weight:600;color:#8A2C20;background:#FBECE9;border:1px solid #EBC4BD;border-radius:12px;padding:2px 9px;display:inline-flex;align-items:center;gap:4px}
+.unverified-tag i{font-size:11px}
+.headline{font-size:14px;color:#666;margin-bottom:6px}
+.subloc{font-size:13px;color:#999;margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn-row{display:flex;gap:8px;margin-top:10px}
+.bsecondary{background:#fff;color:#0A66C2;border:1.5px solid #0A66C2;border-radius:20px;padding:6px 16px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+.bdisabled{background:#F0EFEB;color:#A8A6A0;border:1.5px solid #E0DED8;border-radius:20px;padding:6px 16px;font-size:13px;font-weight:600;cursor:not-allowed;display:flex;align-items:center;gap:5px}
+.bicon{background:#fff;border:1.5px solid #666;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#666;font-size:16px}
+.warn-banner{background:#FBECE9;border-top:1px solid #EBC4BD;border-bottom:1px solid #EBC4BD;padding:11px 20px;display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:#7A2218;line-height:1.5}
+.warn-banner i{font-size:17px;color:#C0392B;flex-shrink:0;margin-top:1px}
+.eligibility-panel{padding:14px 20px}
+.no-status{display:flex;align-items:center;gap:10px;background:#F6F5F1;border:1px dashed #cfccc3;border-radius:8px;padding:14px 16px;color:#8A8880;font-size:13px}
+.no-status i{font-size:22px;color:#B0AEA6;flex-shrink:0}
+.sec-title{font-size:16px;font-weight:600;color:#191919;margin-bottom:12px}
+.restricted-block{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 20px;color:#999}
+.restricted-block .rb-ico{width:48px;height:48px;border-radius:50%;background:#F0EFEB;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.restricted-block .rb-ico i{font-size:24px;color:#A8A6A0}
+.restricted-block .rb-title{font-size:14px;font-weight:600;color:#666;margin-bottom:3px}
+.restricted-block .rb-desc{font-size:12.5px;color:#999;max-width:340px;line-height:1.5}
+.side-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:14px 16px;margin-bottom:10px}
+.side-title{font-size:15px;font-weight:600;margin-bottom:12px}
+.restrict-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f2f2f2;font-size:13px;color:#777}
+.restrict-row:first-of-type{border-top:none;padding-top:0}
+.restrict-row .rr-ico{width:26px;height:26px;border-radius:50%;background:#FBECE9;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.restrict-row .rr-ico i{font-size:13px;color:#C0392B}
+.restrict-row .rr-strike{text-decoration:line-through;text-decoration-color:#D8A8A0}
+.viewonly-pill{display:inline-flex;align-items:center;gap:5px;background:#EFEDE8;color:#7A7870;border:1px solid #DAD7CF;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:600;margin-top:2px}
+.viewonly-pill i{font-size:13px}
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding-top:50px;z-index:50}
+.modal-overlay.show{display:flex}
+.about-modal{background:#000;color:#fff;border-radius:16px;width:380px;max-width:90%;overflow:hidden}
+.about-head{display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid #2f3336}
+.about-head i{font-size:20px;cursor:pointer}
+.about-title{font-size:18px;font-weight:700}
+.about-prof{text-align:center;padding:18px 16px 8px}
+.about-av{width:64px;height:64px;border-radius:50%;background:#D8D6CF;display:flex;align-items:center;justify-content:center;color:#9A9890;margin:0 auto 8px}
+.about-av i{font-size:34px}
+.about-name{font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px}
+.about-handle{font-size:14px;color:#71767b}
+.about-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid #2f3336}
+.about-row .ar-ico{font-size:21px;color:#71767b;flex-shrink:0}
+.ar-label{font-size:15px;font-weight:400;color:#e7e9ea}
+.ar-value{font-size:14px;color:#71767b;margin-top:1px}
+.ar-warn{font-size:18px;color:#71767b;margin-left:auto}
+</style>
+
+<h2 class="sr-only">BelugaJobs profile of an unverified account, Daniel Mercer — red X identity marker, no flags, view-only restrictions blocking posts, comments, and profile photo</h2>
+
+<div class="nav">
+  <div class="nav-logo"><div class="nav-logo-mark">🐋</div> BelugaJobs</div>
+  <div class="nav-search"><i class="ti ti-search" aria-hidden="true"></i> Search people, jobs, companies…</div>
+  <div class="nav-tabs">
+    <div class="ntab"><i class="ti ti-home" aria-hidden="true"></i> Home</div>
+    <div class="ntab"><i class="ti ti-users" aria-hidden="true"></i> Network</div>
+    <div class="ntab active"><i class="ti ti-briefcase" aria-hidden="true"></i> Jobs</div>
+    <div class="ntab"><i class="ti ti-message" aria-hidden="true"></i> Messages <span class="nbadge">2</span></div>
+    <div class="ntab"><i class="ti ti-bell" aria-hidden="true"></i> Alerts</div>
+    <div class="nav-avatar">JO</div>
+  </div>
+</div>
+
+<div style="background:#F3F2EF;padding-bottom:24px;position:relative">
+<div class="page">
+  <div>
+    <div class="card">
+      <div class="cover"><div class="cover-lock"><i class="ti ti-lock" aria-hidden="true"></i></div></div>
+      <div class="profile-top">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between">
+          <div class="avatar-wrap">
+            <div class="avatar-circle"><div class="avatar-inner"><i class="ti ti-user" aria-hidden="true"></i></div></div>
+          </div>
+          <div style="display:flex;gap:6px;padding-bottom:4px">
+            <button class="bdisabled" title="This account can't be messaged until verified"><i class="ti ti-message-off" aria-hidden="true"></i> Message</button>
+            <button class="bsecondary"><i class="ti ti-user-plus" aria-hidden="true"></i> Connect</button>
+            <button class="bicon" aria-label="More"><i class="ti ti-dots" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="name-row">
+          <span class="pname">Daniel Mercer</span>
+          <div class="xid" title="Identity not verified"><i class="ti ti-x" aria-hidden="true"></i></div>
+          <span class="unverified-tag"><i class="ti ti-alert-circle" aria-hidden="true"></i> Unconfirmed account</span>
+          <!-- No flags: red X means no citizenship/work statuses are visible -->
+        </div>
+        <div class="headline">Profile incomplete · Identity not verified</div>
+        <div class="subloc">
+          <span>Location hidden</span> ·
+          <span class="viewonly-pill"><i class="ti ti-eye" aria-hidden="true"></i> View-only mode</span>
+        </div>
+        <div class="subloc" style="margin-top:2px"><span style="color:#999;font-size:13px">3 connections</span></div>
+      </div>
+
+      <div class="warn-banner">
+        <i class="ti ti-shield-x" aria-hidden="true"></i>
+        <span><strong>This account has not verified its identity.</strong> Everyone on BelugaJobs must confirm their identity. Until that's done, this profile is restricted to view-only — it can't post, comment, send messages, or upload a photo, and no work-eligibility or citizenship status is shown.</span>
+      </div>
+
+      <div class="eligibility-panel">
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#666;margin-bottom:10px">Work eligibility</div>
+        <div class="no-status">
+          <i class="ti ti-flag-off" aria-hidden="true"></i>
+          <span>No work-eligibility or citizenship status is shown for unverified accounts.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0 20px">
+      <div class="restricted-block">
+        <div class="rb-ico"><i class="ti ti-pencil-off" aria-hidden="true"></i></div>
+        <div class="rb-title">No posts</div>
+        <div class="rb-desc">This account can't post or comment until its identity is verified.</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px 20px">
+      <div class="sec-title">Experience</div>
+      <div style="font-size:13px;color:#999;padding:8px 0">No experience added.</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="side-card">
+      <div class="side-title">Account status</div>
+      <div style="display:flex;align-items:center;gap:10px;background:#FBECE9;border:1px solid #EBC4BD;border-radius:8px;padding:10px 12px;margin-bottom:12px">
+        <div style="width:30px;height:30px;border-radius:50%;background:#C0392B;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-x" style="font-size:15px;color:#fff" aria-hidden="true"></i></div>
+        <div><div style="font-size:13px;font-weight:600;color:#8A2C20">Identity not verified</div><div style="font-size:11px;color:#A85E54">View-only access</div></div>
+      </div>
+      <div style="font-size:12px;font-weight:600;color:#666;margin-bottom:6px">Restricted while unverified</div>
+      <div class="restrict-row"><div class="rr-ico"><i class="ti ti-pencil-off" aria-hidden="true"></i></div><span class="rr-strike">Post updates</span></div>
+      <div class="restrict-row"><div class="rr-ico"><i class="ti ti-message-off" aria-hidden="true"></i></div><span class="rr-strike">Comment & message</span></div>
+      <div class="restrict-row"><div class="rr-ico"><i class="ti ti-photo-off" aria-hidden="true"></i></div><span class="rr-strike">Upload profile photo</span></div>
+      <div class="restrict-row"><div class="rr-ico"><i class="ti ti-flag-off" aria-hidden="true"></i></div><span class="rr-strike">Show work eligibility</span></div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-title">For viewers</div>
+      <div style="font-size:12.5px;color:#777;line-height:1.55">Proceed with caution. This person hasn't completed identity verification, so BelugaJobs can't confirm they are who they claim to be. Avoid sharing personal information until their identity is confirmed.</div>
+    </div>
+  </div>
+</div>
+
+<div id="about-modal" class="modal-overlay">
+  <div class="about-modal">
+    <div class="about-head"><i class="ti ti-x" onclick="document.getElementById('about-modal').classList.remove('show')" aria-label="Close"></i><span class="about-title">About this account</span></div>
+    <div class="about-prof">
+      <div class="about-av"><i class="ti ti-user" aria-hidden="true"></i></div>
+      <div class="about-name">Daniel Mercer <div class="xid" style="width:16px;height:16px"><i class="ti ti-x" style="font-size:9px" aria-hidden="true"></i></div></div>
+      <div class="about-handle">@danielmercer</div>
+    </div>
+    <div class="about-row"><i class="ti ti-calendar ar-ico" aria-hidden="true"></i><div><div class="ar-label">Date joined</div><div class="ar-value">June 2026</div></div></div>
+    <div class="about-row"><i class="ti ti-map-pin ar-ico" aria-hidden="true"></i><div><div class="ar-label">Account based in</div><div class="ar-value">Unavailable</div></div><i class="ti ti-shield ar-warn" title="Unverified account" aria-hidden="true"></i></div>
+    <div class="about-row"><i class="ti ti-rosette-discount-check ar-ico" aria-hidden="true"></i><div><div class="ar-label">Identity verified</div><div class="ar-value" style="color:#E0685E">Not verified</div></div></div>
+    <div class="about-row"><i class="ti ti-world ar-ico" aria-hidden="true"></i><div><div class="ar-label">Connected via</div><div class="ar-value">Unavailable</div></div></div>
+    <div style="padding:12px 18px;font-size:12px;color:#71767b;border-top:1px solid #2f3336;line-height:1.5">This account has not completed identity verification. Account origin and location are unavailable until verification is complete.</div>
+  </div>
+</div>
+
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

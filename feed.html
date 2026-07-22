@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · BelugaJobs</title>
+<meta name="description" content="BelugaJobs — the work platform where every account is identity-verified, every employer is verified, and every job posting has a transparent Intent Score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A66C2'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%90%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/[email protected]/dist/tabler-icons.min.css">
+<style>
+  html{scroll-behavior:smooth}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  :focus-visible{outline:2px solid #0A66C2;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F3F2EF;color:#191919;font-size:14px}
+.nav{background:#fff;border-bottom:1px solid #e0e0e0;padding:0 16px;display:flex;align-items:center;gap:8px;height:52px}
+.nav-logo{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#0A66C2;margin-right:8px}
+.nav-logo-mark{width:30px;height:30px;border-radius:8px;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.nav-search{flex:1;max-width:220px;background:#EEF3F8;border:1px solid #dce6f1;border-radius:4px;padding:6px 10px;font-size:13px;color:#666;display:flex;align-items:center;gap:6px}
+.nav-search i{font-size:15px;color:#666}
+.nav-tabs{display:flex;margin-left:auto}
+.ntab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 12px;height:52px;font-size:11px;color:#666;cursor:pointer;border-bottom:2px solid transparent;min-width:60px}
+.ntab i{font-size:20px}
+.ntab.active{color:#191919;border-bottom-color:#191919}
+.nbadge{background:#C60C30;color:#fff;font-size:9px;border-radius:8px;padding:1px 4px;margin-left:2px;vertical-align:top}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:#C0DD97;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#27500A;cursor:pointer}
+.page{max-width:820px;margin:0 auto;padding:16px;display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:start}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden}
+.mini{position:relative}
+.mini-cover{height:50px;background:#3D6B4F}
+.mini-av{width:56px;height:56px;border-radius:50%;background:#1D9E75;border:3px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:18px;margin:-28px auto 0}
+.mini-body{padding:6px 14px 14px;text-align:center}
+.mini-name{font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.mini-head{font-size:11px;color:#666;margin-top:3px;line-height:1.4}
+.mini-flags{display:flex;justify-content:center;gap:4px;margin-top:8px}
+.mini-stat{display:flex;justify-content:space-between;font-size:11px;padding:8px 14px;border-top:1px solid #f0f0f0;color:#666}
+.mini-stat b{color:#0A66C2}
+/* flags */
+.flags{display:inline-flex;align-items:flex-end;gap:4px}
+.fb{display:inline-flex;align-items:flex-end;position:relative}
+.fb img{width:20px;height:14px;object-fit:cover;border-radius:2px;border:1px solid rgba(0,0,0,.15);display:block}
+.fb .mk{position:absolute;bottom:-5px;right:-5px;width:12px;height:12px}
+.fb-sm img{width:17px;height:12px}
+.fb-sm .mk{width:11px;height:11px;bottom:-4px;right:-4px}
+.vid{width:16px;height:16px;border-radius:50%;background:#0A66C2;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.vid i{font-size:8px;color:#fff}
+.start-post{display:flex;align-items:center;gap:10px;padding:14px 16px;margin-bottom:10px}
+.start-av{width:42px;height:42px;border-radius:50%;background:#1D9E75;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;flex-shrink:0}
+.start-input{flex:1;border:1px solid #d0d0d0;border-radius:24px;padding:11px 16px;font-size:13px;color:#777;cursor:text}
+.post-card{margin-bottom:10px}
+.post-head{display:flex;align-items:flex-start;gap:10px;padding:12px 16px 0}
+.pav{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:15px;flex-shrink:0}
+.pav-co{border-radius:8px}
+.ph-name{font-size:14px;font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ph-head{font-size:12px;color:#666;margin-top:1px;line-height:1.35}
+.ph-time{font-size:12px;color:#999;margin-top:1px;display:flex;align-items:center;gap:4px}
+.ph-time i{font-size:12px}
+.co-tag{font-size:10px;font-weight:600;color:#5A6A7A;background:#EEF1F4;border-radius:3px;padding:1px 6px;margin-left:2px}
+.post-text{font-size:14px;color:#191919;line-height:1.6;padding:10px 16px 12px}
+.post-engage{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px;font-size:12px;color:#999}
+.post-engage .likes{display:flex;align-items:center;gap:4px}
+.like-ico{width:16px;height:16px;border-radius:50%;background:#0A66C2;display:inline-flex;align-items:center;justify-content:center}
+.like-ico i{font-size:9px;color:#fff}
+.post-actions{display:flex;border-top:1px solid #f0f0f0;padding:4px 8px}
+.pact{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;font-size:13px;color:#666;cursor:pointer;border-radius:4px;font-weight:500}
+.pact:hover{background:#f3f2ef}
+.pact i{font-size:18px}
+.comments{padding:8px 16px 14px;border-top:1px solid #f4f4f4}
+.comment{display:flex;gap:8px;margin-top:10px}
+.cav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:12px;flex-shrink:0}
+.cbubble{background:#F2F2EF;border-radius:10px;padding:8px 12px;flex:1}
+.cname{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.chead{font-size:10.5px;color:#888;font-weight:400}
+.ctext{font-size:13px;color:#191919;margin-top:3px;line-height:1.45}
+.cmeta{font-size:11px;color:#999;padding-left:12px;margin-top:4px;display:flex;gap:12px}
+.cmeta span{cursor:pointer}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="shield-green"><path d="M12 1.5 L21 5 V11.5 C21 16.5 17 20.5 12 22.8 C7 20.5 3 16.5 3 11.5 V5 Z" fill="#1E9E54" stroke="#fff" stroke-width="1.8"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="diamond-yellow"><path d="M12 1.5 L22.5 12 L12 22.5 L1.5 12 Z" fill="#F0B82E" stroke="#fff" stroke-width="1.8"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="circle-orange"><circle cx="12" cy="12" r="10.6" fill="#EE8A1E" stroke="#fff" stroke-width="1.8"/><path d="M12 6.4 V13.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.4" fill="#fff"/></g>
+  </defs>
+</svg>
+
+<h2 class="sr-only">BelugaJobs home feed — posts and comments from a mix of real and fake recruiters, with country flags shown on every person but not on companies</h2>
+
+<div class="nav">
+  <div class="nav-logo"><div class="nav-logo-mark">🐋</div> BelugaJobs</div>
+  <div class="nav-search"><i class="ti ti-search" aria-hidden="true"></i> Search people, jobs, companies…</div>
+  <div class="nav-tabs">
+    <div class="ntab active"><i class="ti ti-home" aria-hidden="true"></i> Home</div>
+    <div class="ntab"><i class="ti ti-users" aria-hidden="true"></i> Network</div>
+    <div class="ntab"><i class="ti ti-briefcase" aria-hidden="true"></i> Jobs</div>
+    <div class="ntab"><i class="ti ti-message" aria-hidden="true"></i> Messages <span class="nbadge">2</span></div>
+    <div class="ntab"><i class="ti ti-bell" aria-hidden="true"></i> Alerts</div>
+    <div class="nav-avatar">JO</div>
+  </div>
+</div>
+
+<div style="background:#F3F2EF;padding-bottom:24px">
+<div class="page">
+
+  <div>
+    <div class="card mini">
+      <div class="mini-cover"></div>
+      <div class="mini-av">JO</div>
+      <div class="mini-body">
+        <div class="mini-name">Jacob Orsay <div class="vid"><i class="ti ti-check" aria-hidden="true"></i></div></div>
+        <div class="mini-head">Aspiring Software Engineer</div>
+        <div class="mini-flags">
+          <span class="fb"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+          <span class="fb"><img src="https://flagcdn.com/w40/pt.png" alt="PT"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+          <span class="fb"><img src="https://flagcdn.com/w40/ec.png" alt="EC"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+        </div>
+      </div>
+      <div class="mini-stat"><span>Profile views</span><b>48</b></div>
+      <div class="mini-stat"><span>Connections</span><b>134</b></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card start-post">
+      <div class="start-av">JO</div>
+      <div class="start-input">Share an update or a job…</div>
+    </div>
+
+    <!-- POST 1: real verified recruiter -->
+    <div class="card post-card">
+      <div class="post-head">
+        <div class="pav" style="background:#0A66C2">DR</div>
+        <div style="flex:1">
+          <div class="ph-name">Diana Reeves <div class="vid"><i class="ti ti-check" aria-hidden="true"></i></div>
+            <span class="flags"><span class="fb"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span></span>
+          </div>
+          <div class="ph-head">Senior Talent Partner at Microsoft · Verified employer</div>
+          <div class="ph-time">6h · <i class="ti ti-world" aria-hidden="true"></i></div>
+        </div>
+        <i class="ti ti-dots" style="color:#999;cursor:pointer" aria-hidden="true"></i>
+      </div>
+      <div class="post-text">We're opening 4 backend engineer roles on my team this quarter (Azure, remote-friendly, US). These are real, budgeted reqs — apply through the verified Microsoft page and you'll hear back within a week. Happy to answer questions in the comments. 💙</div>
+      <div class="post-engage"><span class="likes"><span class="like-ico"><i class="ti ti-thumb-up" aria-hidden="true"></i></span> 412</span><span>87 comments</span></div>
+      <div class="post-actions">
+        <div class="pact"><i class="ti ti-thumb-up" aria-hidden="true"></i> Like</div>
+        <div class="pact"><i class="ti ti-message-2" aria-hidden="true"></i> Comment</div>
+        <div class="pact"><i class="ti ti-repeat" aria-hidden="true"></i> Repost</div>
+        <div class="pact"><i class="ti ti-send" aria-hidden="true"></i> Send</div>
+      </div>
+      <div class="comments">
+        <div class="comment">
+          <div class="cav" style="background:#534AB7">AK</div>
+          <div style="flex:1">
+            <div class="cbubble">
+              <div class="cname">Aisha Khan <div class="vid" style="width:13px;height:13px"><i class="ti ti-check" style="font-size:7px" aria-hidden="true"></i></div>
+                <span class="flags"><span class="fb fb-sm"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span></span>
+                <span class="chead">· Backend Engineer</span>
+              </div>
+              <div class="ctext">Just applied — the verified badge makes such a difference. Thanks for posting the real link.</div>
+            </div>
+            <div class="cmeta"><span>Like</span><span>Reply</span><span>2h</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST 2: company (no flags) -->
+    <div class="card post-card">
+      <div class="post-head">
+        <div class="pav pav-co" style="background:#635BFF">S</div>
+        <div style="flex:1">
+          <div class="ph-name">Stripe <span class="co-tag">Company</span></div>
+          <div class="ph-head">2,418,330 followers</div>
+          <div class="ph-time">1d · <i class="ti ti-world" aria-hidden="true"></i></div>
+        </div>
+        <i class="ti ti-dots" style="color:#999;cursor:pointer" aria-hidden="true"></i>
+      </div>
+      <div class="post-text">We're hiring across engineering, design, and operations. Every Stripe recruiter on BelugaJobs is identity-verified and tied to our verified company page — if someone contacts you claiming to recruit for Stripe without that, it isn't us.</div>
+      <div class="post-engage"><span class="likes"><span class="like-ico"><i class="ti ti-thumb-up" aria-hidden="true"></i></span> 1,907</span><span>134 comments</span></div>
+      <div class="post-actions">
+        <div class="pact"><i class="ti ti-thumb-up" aria-hidden="true"></i> Like</div>
+        <div class="pact"><i class="ti ti-message-2" aria-hidden="true"></i> Comment</div>
+        <div class="pact"><i class="ti ti-repeat" aria-hidden="true"></i> Repost</div>
+        <div class="pact"><i class="ti ti-send" aria-hidden="true"></i> Send</div>
+      </div>
+    </div>
+
+    <!-- POST 3: fake recruiter (self-attested, Amaz0ne) -->
+    <div class="card post-card">
+      <div class="post-head">
+        <div class="pav" style="background:#3D6B97">VA</div>
+        <div style="flex:1">
+          <div class="ph-name">Vikram Anand <div class="vid"><i class="ti ti-check" aria-hidden="true"></i></div>
+            <span class="flags"><span class="fb"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#diamond-yellow"/></svg></span></span>
+          </div>
+          <div class="ph-head">Senior Technical Recruiter — Hiring for Amaz0ne</div>
+          <div class="ph-time">3h · <i class="ti ti-world" aria-hidden="true"></i></div>
+        </div>
+        <i class="ti ti-dots" style="color:#999;cursor:pointer" aria-hidden="true"></i>
+      </div>
+      <div class="post-text">🚨 URGENT HIRING 🚨 Amaz0ne is hiring Remote Customer Service Associates — $38/hr, NO experience needed, start THIS WEEK. Limited spots! DM me your details and a small $50 onboarding deposit to secure your seat. Don't miss out!! ⚡⚡</div>
+      <div class="post-engage"><span class="likes"><span class="like-ico"><i class="ti ti-thumb-up" aria-hidden="true"></i></span> 23</span><span>61 comments</span></div>
+      <div class="post-actions">
+        <div class="pact"><i class="ti ti-thumb-up" aria-hidden="true"></i> Like</div>
+        <div class="pact"><i class="ti ti-message-2" aria-hidden="true"></i> Comment</div>
+        <div class="pact"><i class="ti ti-repeat" aria-hidden="true"></i> Repost</div>
+        <div class="pact"><i class="ti ti-send" aria-hidden="true"></i> Send</div>
+      </div>
+      <div class="comments">
+        <div class="comment">
+          <div class="cav" style="background:#0C5C2E">MB</div>
+          <div style="flex:1">
+            <div class="cbubble">
+              <div class="cname">Marcus Bell <div class="vid" style="width:13px;height:13px"><i class="ti ti-check" style="font-size:7px" aria-hidden="true"></i></div>
+                <span class="flags"><span class="fb fb-sm"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span><span class="fb fb-sm"><img src="https://flagcdn.com/w40/gb.png" alt="GB"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span></span>
+              </div>
+              <div class="ctext">"Amaz0ne" with a zero? And a $50 deposit to get hired? This is a textbook scam. Real employers never charge you to start. Report and move on, folks.</div>
+            </div>
+            <div class="cmeta"><span>Like · 88</span><span>Reply</span><span>1h</span></div>
+          </div>
+        </div>
+        <div class="comment">
+          <div class="cav" style="background:#3D6B97">RP</div>
+          <div style="flex:1">
+            <div class="cbubble">
+              <div class="cname">Ravi Prasad <div class="vid" style="width:13px;height:13px"><i class="ti ti-check" style="font-size:7px" aria-hidden="true"></i></div>
+                <span class="flags"><span class="fb fb-sm"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#diamond-yellow"/></svg></span></span>
+              </div>
+              <div class="ctext">It's 100% real bro!! I got hired last week, just pay the deposit fast before spots fill 🙏</div>
+            </div>
+            <div class="cmeta"><span>Like</span><span>Reply</span><span>52m</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST 4: real job seeker, dual verified -->
+    <div class="card post-card">
+      <div class="post-head">
+        <div class="pav" style="background:#0C5C2E">SM</div>
+        <div style="flex:1">
+          <div class="ph-name">Sofia Marin <div class="vid"><i class="ti ti-check" aria-hidden="true"></i></div>
+            <span class="flags"><span class="fb"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span><span class="fb"><img src="https://flagcdn.com/w40/es.png" alt="ES"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span></span>
+          </div>
+          <div class="ph-head">Product Designer · Open to work</div>
+          <div class="ph-time">8h · <i class="ti ti-world" aria-hidden="true"></i></div>
+        </div>
+        <i class="ti ti-dots" style="color:#999;cursor:pointer" aria-hidden="true"></i>
+      </div>
+      <div class="post-text">After 5 great years I'm officially on the market. Product designer, work-authorized in both the US and Spain, open to remote or hybrid. If your team is hiring and values clean, accessible design, I'd love to chat. Reposts hugely appreciated 🙏</div>
+      <div class="post-engage"><span class="likes"><span class="like-ico"><i class="ti ti-thumb-up" aria-hidden="true"></i></span> 264</span><span>39 comments</span></div>
+      <div class="post-actions">
+        <div class="pact"><i class="ti ti-thumb-up" aria-hidden="true"></i> Like</div>
+        <div class="pact"><i class="ti ti-message-2" aria-hidden="true"></i> Comment</div>
+        <div class="pact"><i class="ti ti-repeat" aria-hidden="true"></i> Repost</div>
+        <div class="pact"><i class="ti ti-send" aria-hidden="true"></i> Send</div>
+      </div>
+    </div>
+
+    <!-- POST 5: fake recruiter, typo company, self-attested -->
+    <div class="card post-card">
+      <div class="post-head">
+        <div class="pav" style="background:#7A5A8E">NG</div>
+        <div style="flex:1">
+          <div class="ph-name">Neha Gupta <div class="vid"><i class="ti ti-check" aria-hidden="true"></i></div>
+            <span class="flags"><span class="fb"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#diamond-yellow"/></svg></span></span>
+          </div>
+          <div class="ph-head">HR Manager · Microsft Careers Team</div>
+          <div class="ph-time">5h · <i class="ti ti-world" aria-hidden="true"></i></div>
+        </div>
+        <i class="ti ti-dots" style="color:#999;cursor:pointer" aria-hidden="true"></i>
+      </div>
+      <div class="post-text">Hello dear, Microsft is conducting direct hiring for Data Entry roles, $50/hr, work from home, immediate joining. No interview required. Send your WhatsApp number to proceed with selection. Genuine candidates only.</div>
+      <div class="post-engage"><span class="likes"><span class="like-ico"><i class="ti ti-thumb-up" aria-hidden="true"></i></span> 14</span><span>40 comments</span></div>
+      <div class="post-actions">
+        <div class="pact"><i class="ti ti-thumb-up" aria-hidden="true"></i> Like</div>
+        <div class="pact"><i class="ti ti-message-2" aria-hidden="true"></i> Comment</div>
+        <div class="pact"><i class="ti ti-repeat" aria-hidden="true"></i> Repost</div>
+        <div class="pact"><i class="ti ti-send" aria-hidden="true"></i> Send</div>
+      </div>
+      <div class="comments">
+        <div class="comment">
+          <div class="cav" style="background:#08396B">LT</div>
+          <div style="flex:1">
+            <div class="cbubble">
+              <div class="cname">Linda Tran <div class="vid" style="width:13px;height:13px"><i class="ti ti-check" style="font-size:7px" aria-hidden="true"></i></div>
+                <span class="flags"><span class="fb fb-sm"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span></span>
+              </div>
+              <div class="ctext">"Microsft" is misspelled and they want your WhatsApp instead of an application. Please don't share your number — reported.</div>
+            </div>
+            <div class="cmeta"><span>Like · 41</span><span>Reply</span><span>3h</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

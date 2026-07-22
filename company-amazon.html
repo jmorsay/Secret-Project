@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon · BelugaJobs</title>
+<meta name="description" content="BelugaJobs — the work platform where every account is identity-verified, every employer is verified, and every job posting has a transparent Intent Score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A66C2'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%90%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/[email protected]/dist/tabler-icons.min.css">
+<style>
+  html{scroll-behavior:smooth}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  :focus-visible{outline:2px solid #0A66C2;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F3F2EF;color:#191919;font-size:14px}
+.nav{background:#fff;border-bottom:1px solid #e0e0e0;padding:0 16px;display:flex;align-items:center;gap:8px;height:52px}
+.nav-logo{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#0A66C2;margin-right:8px}
+.nav-logo-mark{width:30px;height:30px;border-radius:8px;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.nav-search{flex:1;max-width:220px;background:#EEF3F8;border:1px solid #dce6f1;border-radius:4px;padding:6px 10px;font-size:13px;color:#666;display:flex;align-items:center;gap:6px}
+.nav-search i{font-size:15px;color:#666}
+.nav-tabs{display:flex;margin-left:auto}
+.ntab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 12px;height:52px;font-size:11px;color:#666;cursor:pointer;border-bottom:2px solid transparent;min-width:60px}
+.ntab i{font-size:20px}
+.ntab.active{color:#191919;border-bottom-color:#191919}
+.nbadge{background:#C60C30;color:#fff;font-size:9px;border-radius:8px;padding:1px 4px;margin-left:2px;vertical-align:top}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:#C0DD97;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#27500A;cursor:pointer}
+.page{max-width:860px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 280px;gap:12px;align-items:start}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.cover{height:120px;background:linear-gradient(120deg,#232F3E 0%,#37475A 100%);position:relative}
+.cover-smile{position:absolute;right:30px;bottom:24px;opacity:.5}
+.head-body{padding:0 20px 0}
+.logo-box{width:88px;height:88px;border-radius:14px;background:#fff;border:3px solid #fff;margin-top:-44px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.1);overflow:hidden}
+.logo-inner{width:82px;height:82px;border-radius:11px;background:#232F3E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.logo-word{color:#fff;font-size:15px;font-weight:700;letter-spacing:-.03em}
+.co-name-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.co-name{font-size:22px;font-weight:700}
+.verified-emp{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#0C5C2E;background:#D4EDDA;border:1px solid #A8D5B5;border-radius:20px;padding:3px 10px}
+.verified-emp i{font-size:13px}
+.co-tagline{font-size:14px;color:#444;margin-top:4px}
+.co-meta{font-size:13px;color:#666;margin-top:4px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.co-meta .dot{color:#bbb}
+.co-actions{display:flex;gap:8px;margin:14px 0 0}
+.bprimary{background:#0A66C2;color:#fff;border:none;border-radius:20px;padding:7px 18px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+.bsecondary{background:#fff;color:#0A66C2;border:1.5px solid #0A66C2;border-radius:20px;padding:6px 16px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+.co-tabs{display:flex;gap:2px;border-top:1px solid #eee;margin-top:14px;padding:0 4px;overflow-x:auto}
+.cotab{padding:11px 14px;font-size:13px;font-weight:500;color:#666;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.cotab.active{color:#191919;border-bottom-color:#0A66C2;font-weight:600}
+.sec-title{font-size:16px;font-weight:600;color:#191919;margin-bottom:4px}
+.sec-sub{font-size:12px;color:#999;margin-bottom:12px}
+.post{padding:14px 0;border-top:1px solid #e8e8e8}
+.post:first-of-type{border-top:none;padding-top:0}
+.post-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.post-logo{width:40px;height:40px;border-radius:8px;background:#232F3E;display:flex;align-items:center;justify-content:center;color:#FF9900;font-size:11px;font-weight:700;flex-shrink:0}
+.post-name{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:5px}
+.post-meta{font-size:11.5px;color:#999}
+.post-body{font-size:14px;color:#191919;line-height:1.6;margin-bottom:10px}
+.post-stats{font-size:12px;color:#999;display:flex;align-items:center;gap:4px}
+.like-ico{width:16px;height:16px;border-radius:50%;background:#0A66C2;display:inline-flex;align-items:center;justify-content:center}
+.like-ico i{font-size:9px;color:#fff}
+.job-row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid #eee}
+.job-row:first-of-type{border-top:none;padding-top:2px}
+.job-logo{width:44px;height:44px;border-radius:8px;background:#232F3E;display:flex;align-items:center;justify-content:center;color:#FF9900;font-size:11px;font-weight:700;flex-shrink:0}
+.job-title{font-size:14px;font-weight:600;color:#0A66C2}
+.job-meta{font-size:12px;color:#666;margin-top:2px}
+.job-sub{font-size:12px;color:#999;margin-top:4px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.applicants{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:#0C5C2E}
+.applicants i{font-size:13px}
+.job-apply{background:#0A66C2;color:#fff;border:none;border-radius:18px;padding:6px 16px;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;align-self:center}
+.side-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:16px;margin-bottom:12px}
+.side-title{font-size:14px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.side-title .info{font-size:13px;color:#bbb;cursor:help}
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;margin:6px 0 10px}
+.gauge-label{font-size:11px;color:#999;margin-top:2px}
+.score-formula{background:#F6F8F4;border:1px solid #E0E8DA;border-radius:8px;padding:10px 12px;font-size:12px;color:#3A5A3A;line-height:1.5}
+.score-formula b{color:#0C5C2E}
+.formula-calc{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #E0E8DA;font-size:12px;color:#555}
+.fc-num{text-align:center}
+.fc-big{font-size:15px;font-weight:700;color:#191919}
+.fc-lbl{font-size:10px;color:#999}
+.rev-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.rev-score{font-size:32px;font-weight:700;line-height:1}
+.rev-stars{color:#F0A500;font-size:14px;letter-spacing:1px}
+.rev-count{font-size:11px;color:#999;margin-top:2px}
+.rev-bar-row{display:flex;align-items:center;gap:6px;font-size:11px;color:#666;margin-bottom:3px}
+.rev-bar{flex:1;height:6px;background:#eee;border-radius:3px;overflow:hidden}
+.rev-fill{height:100%;background:#F0A500}
+.about-row{font-size:12.5px;color:#555;display:flex;gap:8px;padding:6px 0;line-height:1.4}
+.about-row i{font-size:15px;color:#888;flex-shrink:0;margin-top:1px}
+</style>
+
+<h2 class="sr-only">BelugaJobs company page for Amazon — verified employer with a rolling 365-day Intent Score of 84, company posts, and job openings showing applicant counts</h2>
+
+<div class="nav">
+  <div class="nav-logo"><div class="nav-logo-mark">🐋</div> BelugaJobs</div>
+  <div class="nav-search"><i class="ti ti-search" aria-hidden="true"></i> Search people, jobs, companies…</div>
+  <div class="nav-tabs">
+    <div class="ntab"><i class="ti ti-home" aria-hidden="true"></i> Home</div>
+    <div class="ntab"><i class="ti ti-users" aria-hidden="true"></i> Network</div>
+    <div class="ntab active"><i class="ti ti-briefcase" aria-hidden="true"></i> Jobs</div>
+    <div class="ntab"><i class="ti ti-message" aria-hidden="true"></i> Messages <span class="nbadge">2</span></div>
+    <div class="ntab"><i class="ti ti-bell" aria-hidden="true"></i> Alerts</div>
+    <div class="nav-avatar">JO</div>
+  </div>
+</div>
+
+<div style="background:#F3F2EF;padding-bottom:24px">
+<div class="page">
+  <div>
+    <div class="card">
+      <div class="cover">
+        <svg class="cover-smile" width="120" height="40" viewBox="0 0 120 40"><path d="M5 8 Q60 46 115 8" fill="none" stroke="#FF9900" stroke-width="5" stroke-linecap="round"/><path d="M108 6 l9 3 l-4 8" fill="none" stroke="#FF9900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="head-body">
+        <div class="logo-box">
+          <div class="logo-inner">
+            <span class="logo-word">amazon</span>
+            <svg width="46" height="12" viewBox="0 0 46 12"><path d="M3 4 Q23 15 43 4" fill="none" stroke="#FF9900" stroke-width="2.4" stroke-linecap="round"/><path d="M39 3 l4 1.4 l-1.6 3.6" fill="none" stroke="#FF9900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="co-name-row">
+          <span class="co-name">Amazon</span>
+          <span class="verified-emp"><i class="ti ti-rosette-discount-check" aria-hidden="true"></i> Verified employer</span>
+        </div>
+        <div class="co-tagline">Software Development · E-commerce · Cloud Computing</div>
+        <div class="co-meta">
+          <span>Seattle, WA</span><span class="dot">·</span>
+          <span>10M+ followers</span><span class="dot">·</span>
+          <span>1,500,000+ employees</span>
+        </div>
+        <div class="co-actions">
+          <button class="bprimary"><i class="ti ti-plus" aria-hidden="true"></i> Follow</button>
+          <button class="bsecondary"><i class="ti ti-external-link" aria-hidden="true"></i> Visit website</button>
+          <button class="bsecondary"><i class="ti ti-mail" aria-hidden="true"></i> Contact</button>
+        </div>
+        <div class="co-tabs">
+          <div class="cotab active">Home</div>
+          <div class="cotab">About</div>
+          <div class="cotab">Posts</div>
+          <div class="cotab">Jobs</div>
+          <div class="cotab">People</div>
+          <div class="cotab">Reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px 20px">
+      <div class="sec-title">Posts</div>
+      <div class="sec-sub">Updates from Amazon</div>
+      <div class="post">
+        <div class="post-head">
+          <div class="post-logo">am</div>
+          <div style="flex:1">
+            <div class="post-name">Amazon <span class="verified-emp" style="font-size:10px;padding:1px 7px"><i class="ti ti-rosette-discount-check" style="font-size:10px"></i> Verified</span></div>
+            <div class="post-meta">2 days ago · 🌐</div>
+          </div>
+        </div>
+        <div class="post-body">We just opened 1,200 new roles across AWS, Operations, and Devices. Every posting on BelugaJobs is tied to this verified page — if a recruiter contacts you about an Amazon role from an unverified account, it isn't us. Apply only through our verified listings below. 📦</div>
+        <div class="post-stats"><span class="like-ico"><i class="ti ti-thumb-up" aria-hidden="true"></i></span> 4,820 · 612 comments</div>
+      </div>
+      <div class="post">
+        <div class="post-head">
+          <div class="post-logo">am</div>
+          <div style="flex:1">
+            <div class="post-name">Amazon <span class="verified-emp" style="font-size:10px;padding:1px 7px"><i class="ti ti-rosette-discount-check" style="font-size:10px"></i> Verified</span></div>
+            <div class="post-meta">1 week ago · 🌐</div>
+          </div>
+        </div>
+        <div class="post-body">Proud to share that 1,847 people we hired through BelugaJobs this past year confirmed their start dates on-platform — that's what powers our Intent Score. Real postings, real hires. 🚀</div>
+        <div class="post-stats"><span class="like-ico"><i class="ti ti-thumb-up" aria-hidden="true"></i></span> 3,104 · 288 comments</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px 20px">
+      <div class="sec-title">Open jobs</div>
+      <div class="sec-sub">312 open roles · sorted by most recent</div>
+
+      <div class="job-row">
+        <div class="job-logo">am</div>
+        <div style="flex:1">
+          <div class="job-title">Software Development Engineer II — AWS</div>
+          <div class="job-meta">Seattle, WA (Hybrid) · Full-time · $145k–$210k</div>
+          <div class="job-sub"><span class="applicants"><i class="ti ti-users" aria-hidden="true"></i> 1,284 applicants</span> <span class="dot" style="color:#bbb">·</span> Posted 2 days ago</div>
+        </div>
+        <button class="job-apply">Apply</button>
+      </div>
+
+      <div class="job-row">
+        <div class="job-logo">am</div>
+        <div style="flex:1">
+          <div class="job-title">Senior Product Manager — Devices</div>
+          <div class="job-meta">Remote (US) · Full-time · $160k–$225k</div>
+          <div class="job-sub"><span class="applicants"><i class="ti ti-users" aria-hidden="true"></i> 2,947 applicants</span> <span class="dot" style="color:#bbb">·</span> Posted 4 days ago</div>
+        </div>
+        <button class="job-apply">Apply</button>
+      </div>
+
+      <div class="job-row">
+        <div class="job-logo">am</div>
+        <div style="flex:1">
+          <div class="job-title">Warehouse Operations Associate</div>
+          <div class="job-meta">Phoenix, AZ (On-site) · Full-time · $19–$24/hr</div>
+          <div class="job-sub"><span class="applicants"><i class="ti ti-users" aria-hidden="true"></i> 5,612 applicants</span> <span class="dot" style="color:#bbb">·</span> Posted 1 week ago</div>
+        </div>
+        <button class="job-apply">Apply</button>
+      </div>
+
+      <div class="job-row">
+        <div class="job-logo">am</div>
+        <div style="flex:1">
+          <div class="job-title">Data Scientist — Alexa AI</div>
+          <div class="job-meta">Seattle, WA (Hybrid) · Full-time · $150k–$215k</div>
+          <div class="job-sub"><span class="applicants"><i class="ti ti-users" aria-hidden="true"></i> 873 applicants</span> <span class="dot" style="color:#bbb">·</span> Posted 5 days ago</div>
+        </div>
+        <button class="job-apply">Apply</button>
+      </div>
+
+      <div style="text-align:center;margin-top:12px"><span style="font-size:13px;color:#0A66C2;font-weight:600;cursor:pointer">Show all 312 jobs →</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="side-card">
+      <div class="side-title">Intent Score <span class="info" title="Rolling 365-day score">ⓘ</span></div>
+      <div style="font-size:11px;color:#999;margin-bottom:4px">Rolling 365-day · how reliably postings lead to real hires</div>
+      <div class="gauge-wrap">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <circle cx="64" cy="64" r="52" fill="none" stroke="#EAE8E1" stroke-width="12"/>
+          <circle cx="64" cy="64" r="52" fill="none" stroke="#1E9E54" stroke-width="12" stroke-linecap="round" stroke-dasharray="274.4 326.7" transform="rotate(-90 64 64)"/>
+          <text x="64" y="60" text-anchor="middle" font-size="34" font-weight="700" fill="#1E9E54">84</text>
+          <text x="64" y="80" text-anchor="middle" font-size="13" fill="#999">/ 100</text>
+        </svg>
+        <div class="gauge-label">High trust · postings reliably result in hires</div>
+      </div>
+      <div class="score-formula">
+        <b>How it's calculated:</b> verified hires who confirmed they got the role ÷ jobs posted, over the last 365 days.
+        <div class="formula-calc">
+          <div class="fc-num"><div class="fc-big">1,847</div><div class="fc-lbl">verified hires</div></div>
+          <div style="font-size:18px;color:#bbb">÷</div>
+          <div class="fc-num"><div class="fc-big">2,210</div><div class="fc-lbl">jobs posted</div></div>
+          <div style="font-size:18px;color:#bbb">=</div>
+          <div class="fc-num"><div class="fc-big" style="color:#1E9E54">84</div><div class="fc-lbl">/ 100</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-title">Reviews</div>
+      <div class="rev-top">
+        <div>
+          <div class="rev-score">4.3</div>
+          <div class="rev-stars">★★★★<span style="color:#ddd">★</span></div>
+        </div>
+        <div style="flex:1">
+          <div class="rev-bar-row">5★ <div class="rev-bar"><div class="rev-fill" style="width:58%"></div></div> 58%</div>
+          <div class="rev-bar-row">4★ <div class="rev-bar"><div class="rev-fill" style="width:24%"></div></div> 24%</div>
+          <div class="rev-bar-row">3★ <div class="rev-bar"><div class="rev-fill" style="width:10%"></div></div> 10%</div>
+          <div class="rev-bar-row">2★ <div class="rev-bar"><div class="rev-fill" style="width:5%"></div></div> 5%</div>
+          <div class="rev-bar-row">1★ <div class="rev-bar"><div class="rev-fill" style="width:3%"></div></div> 3%</div>
+        </div>
+      </div>
+      <div class="rev-count">Based on 18,402 verified-applicant reviews</div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-title">About</div>
+      <div class="about-row"><i class="ti ti-building-skyscraper" aria-hidden="true"></i> Public company · NASDAQ: AMZN</div>
+      <div class="about-row"><i class="ti ti-map-pin" aria-hidden="true"></i> HQ: Seattle, Washington, US</div>
+      <div class="about-row"><i class="ti ti-calendar" aria-hidden="true"></i> Founded 1994</div>
+      <div class="about-row"><i class="ti ti-world" aria-hidden="true"></i> amazon.com</div>
+      <div class="about-row"><i class="ti ti-rosette-discount-check" style="color:#1E9E54" aria-hidden="true"></i> Domain & registration verified</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

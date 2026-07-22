@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruiter dashboard · BelugaJobs</title>
+<meta name="description" content="BelugaJobs — the work platform where every account is identity-verified, every employer is verified, and every job posting has a transparent Intent Score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A66C2'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%90%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/[email protected]/dist/tabler-icons.min.css">
+<style>
+  html{scroll-behavior:smooth}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  :focus-visible{outline:2px solid #0A66C2;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F3F2EF;color:#191919;font-size:14px}
+
+.nav{background:#fff;border-bottom:1px solid #e0e0e0;padding:0 16px;display:flex;align-items:center;gap:8px;height:52px}
+.nav-logo{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#0A66C2;margin-right:8px}
+.nav-logo-mark{width:30px;height:30px;border-radius:8px;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.nav-search{flex:1;max-width:240px;background:#EEF3F8;border:1px solid #dce6f1;border-radius:4px;padding:6px 10px;font-size:13px;color:#666;display:flex;align-items:center;gap:6px}
+.nav-search i{font-size:15px;color:#666}
+.nav-tabs{display:flex;margin-left:auto;align-items:center;gap:6px}
+.ntab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 12px;height:52px;font-size:11px;color:#666;cursor:pointer;border-bottom:2px solid transparent;min-width:60px}
+.ntab i{font-size:20px}
+.ntab.active{color:#191919;border-bottom-color:#191919}
+.nbadge{background:#C60C30;color:#fff;font-size:9px;border-radius:8px;padding:1px 4px;margin-left:2px;vertical-align:top}
+.recr-pill{background:#EAF1F8;border:1px solid #BDD3EA;color:#08396B;font-size:11px;font-weight:700;border-radius:14px;padding:3px 10px;display:inline-flex;align-items:center;gap:5px;letter-spacing:.03em;text-transform:uppercase;margin-left:8px}
+.recr-pill i{font-size:12px}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:#0A66C2;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;cursor:pointer;margin-left:6px}
+
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 52px)}
+.side{background:#fff;border-right:1px solid #e0e0e0;padding:14px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.side-section{padding:10px 16px 4px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#999}
+.side-item{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:13.5px;color:#444;cursor:pointer;border-left:3px solid transparent}
+.side-item i{font-size:17px;color:#777}
+.side-item:hover{background:#F6F5F1}
+.side-item.active{background:#EAF1F8;color:#0A66C2;border-left-color:#0A66C2;font-weight:600}
+.side-item.active i{color:#0A66C2}
+.side-item .badge{margin-left:auto;background:#0A66C2;color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:1px 6px;min-width:18px;text-align:center}
+
+.main{padding:18px 22px;max-width:1100px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.greet{font-size:21px;font-weight:600}
+.greet-sub{font-size:13px;color:#666;margin-top:3px}
+.head-actions{display:flex;gap:8px}
+.bprimary{background:#0A66C2;color:#fff;border:none;border-radius:24px;padding:9px 18px;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.bsecondary{background:#fff;color:#0A66C2;border:1.5px solid #0A66C2;border-radius:24px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:14px 16px}
+.kpi-lbl{font-size:11.5px;color:#888;text-transform:uppercase;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:5px}
+.kpi-lbl i{font-size:14px}
+.kpi-val{font-size:28px;font-weight:700;color:#191919;margin-top:4px;line-height:1}
+.kpi-delta{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;margin-top:6px}
+.kpi-delta.up{color:#1E7A44}.kpi-delta.down{color:#A8421C}.kpi-delta.flat{color:#888}
+.kpi-delta i{font-size:13px}
+.kpi-sub{font-size:11px;color:#999;margin-top:3px}
+
+.grid{display:grid;grid-template-columns:1fr 320px;gap:14px;align-items:start}
+
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.card-head{padding:14px 18px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.card-head h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px}
+.card-head h3 i{color:#0A66C2;font-size:17px}
+.card-head a{font-size:12.5px;color:#0A66C2;cursor:pointer;font-weight:500}
+.card-body{padding:14px 18px}
+
+.req{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid #f2f2f2;cursor:pointer}
+.req:first-of-type{border-top:none;padding-top:0}
+.req:hover .req-title{color:#0A66C2}
+.req-icon{width:42px;height:42px;border-radius:8px;background:#EEF3F8;border:1px solid #dce6f1;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#0A66C2;font-size:18px}
+.req-icon i{font-size:18px}
+.req-main{flex:1;min-width:0}
+.req-title{font-size:14.5px;font-weight:600;color:#191919;transition:color .15s}
+.req-meta{font-size:11.5px;color:#666;margin-top:2px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.req-meta .dot{color:#bbb}
+.req-stats{display:flex;gap:14px;font-size:11.5px;color:#666;margin-top:7px}
+.req-stat{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.req-stat .val{font-weight:700;color:#191919;font-size:14px}
+.req-stat .lab{font-size:10.5px;color:#888;text-transform:uppercase;letter-spacing:.04em;margin-top:1px}
+.req-status{font-size:10.5px;font-weight:700;border-radius:10px;padding:2px 8px;letter-spacing:.04em;text-transform:uppercase;flex-shrink:0;align-self:flex-start;margin-top:2px}
+.rs-active{background:#D4EDDA;color:#0C5C2E;border:1px solid #A8D5B5}
+.rs-pause{background:#F1EFE8;color:#7A6A4E;border:1px solid #D8D2C2}
+.rs-closing{background:#FBF1E3;color:#7A4E0C;border:1px solid #E8D6A8}
+
+.funnel{display:flex;gap:8px;padding:0 4px}
+.fnl{flex:1;background:#F9FBFD;border:1px solid #D8E5F0;border-radius:8px;padding:10px 12px;text-align:center;position:relative}
+.fnl-num{font-size:22px;font-weight:700;color:#191919}
+.fnl-lbl{font-size:10.5px;color:#666;text-transform:uppercase;font-weight:600;letter-spacing:.04em;margin-top:3px}
+.fnl-conv{font-size:9.5px;color:#888;margin-top:3px}
+.fnl-arr{position:absolute;right:-6px;top:50%;transform:translateY(-50%);color:#bbb;font-size:14px;z-index:1}
+
+.cand{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid #f2f2f2;cursor:pointer}
+.cand:first-of-type{border-top:none;padding-top:0}
+.cand-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;flex-shrink:0}
+.cand-info{flex:1;min-width:0}
+.cand-name{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cand-name .nm{cursor:pointer}
+.cand-name .nm:hover{color:#0A66C2}
+.vid{width:14px;height:14px;border-radius:50%;background:#0A66C2;display:inline-flex;align-items:center;justify-content:center}
+.vid i{font-size:7px;color:#fff}
+.flag-badge{display:inline-flex;align-items:flex-end;position:relative;margin-left:0}
+.flag-badge img{width:16px;height:11px;object-fit:cover;border-radius:1.5px;border:0.5px solid rgba(0,0,0,.12);display:block}
+.flag-badge .mk{position:absolute;bottom:-3px;right:-3px;width:10px;height:10px}
+.cand-role{font-size:11.5px;color:#666;margin-top:1px}
+.cand-meta{font-size:10.5px;color:#999;margin-top:1px}
+.cand-stage{font-size:10.5px;font-weight:700;border-radius:10px;padding:2px 8px;letter-spacing:.04em;text-transform:uppercase;flex-shrink:0;white-space:nowrap}
+.st-app{background:#F1EFE8;color:#7A6A4E}
+.st-rev{background:#EAF1F8;color:#08396B}
+.st-int{background:#D4EDDA;color:#0C5C2E}
+.st-off{background:#EAF3DE;color:#27500A;border:1px solid #C0DD97}
+
+.profile-card{padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pc-av{width:64px;height:64px;border-radius:50%;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:22px;margin-bottom:8px}
+.pc-name{font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:5px;justify-content:center;flex-wrap:wrap}
+.pc-role{font-size:12.5px;color:#666;margin-top:2px}
+.pc-verified{margin-top:9px;background:#D4EDDA;border:1px solid #A8D5B5;color:#0C5C2E;font-size:11px;font-weight:600;padding:4px 10px;border-radius:12px;display:inline-flex;align-items:center;gap:5px}
+.pc-verified i{font-size:12px}
+
+/* Company Intent card */
+.co-intent{padding:14px 16px}
+.co-intent-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.co-intent-logo{width:36px;height:36px;border-radius:7px;background:#0078D4;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0;font-size:14px}
+.co-intent-name{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ver-emp{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:#0C5C2E;background:#D4EDDA;border:1px solid #A8D5B5;border-radius:9px;padding:1px 6px;letter-spacing:.03em;text-transform:uppercase}
+.ver-emp i{font-size:9px}
+.co-intent-tag{font-size:11px;color:#666;margin-top:1px}
+.co-intent-gauge-row{display:flex;align-items:center;gap:12px}
+.co-intent-gauge-info{flex:1}
+.co-intent-num{font-size:22px;font-weight:700;color:#1E7A44;line-height:1}
+.co-intent-lbl{font-size:10.5px;color:#888;text-transform:uppercase;font-weight:600;letter-spacing:.04em;margin-top:2px}
+.co-intent-desc{font-size:11.5px;color:#555;margin-top:5px;line-height:1.45}
+.co-intent-foot{font-size:11px;color:#666;margin-top:10px;padding-top:9px;border-top:1px solid #f0f0f0;line-height:1.5}
+.co-intent-foot b{color:#0C5C2E}
+
+.activity{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid #f2f2f2;font-size:12.5px}
+.activity:first-of-type{border-top:none;padding-top:0}
+.act-dot{width:8px;height:8px;border-radius:50%;background:#0A66C2;flex-shrink:0;margin-top:6px}
+.act-dot.green{background:#1E9E54}
+.act-dot.amber{background:#E0922A}
+.act-dot.grey{background:#aaa}
+.act-text{flex:1;line-height:1.4}
+.act-time{font-size:10.5px;color:#999;margin-top:1px}
+
+.tip-card{background:linear-gradient(135deg,#EAF1F8 0%,#F4F8FC 100%);border:1px solid #BDD3EA;border-radius:10px;padding:13px 14px;display:flex;gap:10px;align-items:flex-start}
+.tip-card i{font-size:18px;color:#0A66C2;flex-shrink:0;margin-top:1px}
+.tip-card .tt{font-size:12.5px;font-weight:600;color:#08396B}
+.tip-card .td{font-size:11.5px;color:#3A5A82;margin-top:3px;line-height:1.45}
+.tip-card .tl{font-size:11.5px;color:#0A66C2;cursor:pointer;font-weight:600;margin-top:5px;display:inline-block}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="shield-green"><path d="M12 1.5 L21 5 V11.5 C21 16.5 17 20.5 12 22.8 C7 20.5 3 16.5 3 11.5 V5 Z" fill="#1E9E54" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="diamond-yellow"><path d="M12 1.5 L22.5 12 L12 22.5 L1.5 12 Z" fill="#F0B82E" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="circle-orange"><circle cx="12" cy="12" r="10.6" fill="#EE8A1E" stroke="#fff" stroke-width="1.7"/><path d="M12 6.4 V13.2" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.35" fill="#fff"/></g>
+  </defs>
+</svg>
+
+<h2 class="sr-only">BelugaJobs recruiter dashboard for Diana Reeves with company Intent Score replacing the per-recruiter score</h2>
+
+<div class="nav">
+  <div class="nav-logo"><div class="nav-logo-mark">🐋</div> BelugaJobs</div>
+  <div class="nav-search"><i class="ti ti-search" aria-hidden="true"></i> Search candidates, jobs…</div>
+  <span class="recr-pill"><i class="ti ti-shield-check"></i> Recruiter Workspace</span>
+  <div class="nav-tabs">
+    <div class="ntab"><i class="ti ti-message" aria-hidden="true"></i> Inbox <span class="nbadge">4</span></div>
+    <div class="ntab"><i class="ti ti-bell" aria-hidden="true"></i> Alerts</div>
+    <div class="nav-avatar">DR</div>
+  </div>
+</div>
+
+<div class="shell">
+
+  <aside class="side">
+    <div class="side-section">Workspace</div>
+    <div class="side-item active"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+    <div class="side-item"><i class="ti ti-briefcase"></i> Jobs <span class="badge">12</span></div>
+    <div class="side-item"><i class="ti ti-users"></i> Candidates <span class="badge">47</span></div>
+    <div class="side-item"><i class="ti ti-inbox"></i> Inbox <span class="badge">4</span></div>
+    <div class="side-item"><i class="ti ti-calendar-event"></i> Interviews</div>
+    <div class="side-item"><i class="ti ti-bookmark"></i> Saved searches</div>
+    <div class="side-item"><i class="ti ti-chart-line"></i> Analytics</div>
+
+    <div class="side-section">Company</div>
+    <div class="side-item"><i class="ti ti-building"></i> Microsoft page</div>
+    <div class="side-item"><i class="ti ti-users-group"></i> Hiring team</div>
+    <div class="side-item"><i class="ti ti-rosette-discount-check"></i> Verification</div>
+
+    <div class="side-section">Account</div>
+    <div class="side-item"><i class="ti ti-settings"></i> Settings</div>
+    <div class="side-item"><i class="ti ti-help"></i> Help</div>
+  </aside>
+
+  <div class="main">
+
+    <div class="page-head">
+      <div>
+        <div class="greet">Good morning, Diana</div>
+        <div class="greet-sub">Here's what's happening with your reqs this week.</div>
+      </div>
+      <div class="head-actions">
+        <button class="bsecondary"><i class="ti ti-search"></i> Source candidates</button>
+        <button class="bprimary"><i class="ti ti-plus"></i> Post a job</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-lbl"><i class="ti ti-briefcase" style="color:#0A66C2"></i> Open jobs</div>
+        <div class="kpi-val">12</div>
+        <div class="kpi-delta up"><i class="ti ti-trending-up"></i> +3 this month</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl"><i class="ti ti-users" style="color:#534AB7"></i> New applicants (7d)</div>
+        <div class="kpi-val">284</div>
+        <div class="kpi-delta up"><i class="ti ti-trending-up"></i> +18% vs last week</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl"><i class="ti ti-target" style="color:#1E7A44"></i> Pipeline</div>
+        <div class="kpi-val">47</div>
+        <div class="kpi-sub">In active stages</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl"><i class="ti ti-checks" style="color:#1E7A44"></i> Hires (365d)</div>
+        <div class="kpi-val">38</div>
+        <div class="kpi-delta up"><i class="ti ti-trending-up"></i> +6 vs prior period</div>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3><i class="ti ti-briefcase"></i> Your active jobs</h3>
+            <a>View all 12 →</a>
+          </div>
+          <div class="card-body">
+
+            <div class="req">
+              <div class="req-icon">▦</div>
+              <div class="req-main">
+                <div class="req-title">Backend Engineer — Azure AI</div>
+                <div class="req-meta">Remote (US) · Mid–Senior · $160k–$220k <span class="dot">·</span> Posted 1d ago</div>
+                <div class="req-stats">
+                  <div class="req-stat"><span class="val">412</span><span class="lab">Applicants</span></div>
+                  <div class="req-stat"><span class="val">18</span><span class="lab">Reviewing</span></div>
+                  <div class="req-stat"><span class="val">5</span><span class="lab">Interviewing</span></div>
+                  <div class="req-stat"><span class="val">0</span><span class="lab">Offers</span></div>
+                </div>
+              </div>
+              <span class="req-status rs-active">Active</span>
+            </div>
+
+            <div class="req">
+              <div class="req-icon">▦</div>
+              <div class="req-main">
+                <div class="req-title">Senior Frontend Engineer — Teams</div>
+                <div class="req-meta">Remote (US) · Senior · $155k–$210k <span class="dot">·</span> Posted 4d ago</div>
+                <div class="req-stats">
+                  <div class="req-stat"><span class="val">287</span><span class="lab">Applicants</span></div>
+                  <div class="req-stat"><span class="val">22</span><span class="lab">Reviewing</span></div>
+                  <div class="req-stat"><span class="val">8</span><span class="lab">Interviewing</span></div>
+                  <div class="req-stat"><span class="val">2</span><span class="lab">Offers</span></div>
+                </div>
+              </div>
+              <span class="req-status rs-active">Active</span>
+            </div>
+
+            <div class="req">
+              <div class="req-icon">▦</div>
+              <div class="req-main">
+                <div class="req-title">ML Engineer — Copilot Platform</div>
+                <div class="req-meta">Hybrid · Redmond, WA · $175k–$240k <span class="dot">·</span> Posted 9d ago</div>
+                <div class="req-stats">
+                  <div class="req-stat"><span class="val">198</span><span class="lab">Applicants</span></div>
+                  <div class="req-stat"><span class="val">14</span><span class="lab">Reviewing</span></div>
+                  <div class="req-stat"><span class="val">6</span><span class="lab">Interviewing</span></div>
+                  <div class="req-stat"><span class="val">1</span><span class="lab">Offers</span></div>
+                </div>
+              </div>
+              <span class="req-status rs-closing">Closing soon</span>
+            </div>
+
+            <div class="req">
+              <div class="req-icon">▦</div>
+              <div class="req-main">
+                <div class="req-title">Site Reliability Engineer</div>
+                <div class="req-meta">Remote (US) · Mid–Senior · $145k–$200k <span class="dot">·</span> Posted 12d ago</div>
+                <div class="req-stats">
+                  <div class="req-stat"><span class="val">156</span><span class="lab">Applicants</span></div>
+                  <div class="req-stat"><span class="val">6</span><span class="lab">Reviewing</span></div>
+                  <div class="req-stat"><span class="val">2</span><span class="lab">Interviewing</span></div>
+                  <div class="req-stat"><span class="val">0</span><span class="lab">Offers</span></div>
+                </div>
+              </div>
+              <span class="req-status rs-pause">Paused</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3><i class="ti ti-filter"></i> Pipeline funnel (last 30 days)</h3>
+            <a>View analytics →</a>
+          </div>
+          <div class="card-body">
+            <div class="funnel">
+              <div class="fnl"><div class="fnl-num">1,047</div><div class="fnl-lbl">Applied</div><i class="ti ti-chevron-right fnl-arr"></i></div>
+              <div class="fnl"><div class="fnl-num">214</div><div class="fnl-lbl">Reviewing</div><div class="fnl-conv">20% pass</div><i class="ti ti-chevron-right fnl-arr"></i></div>
+              <div class="fnl"><div class="fnl-num">63</div><div class="fnl-lbl">Phone screen</div><div class="fnl-conv">29% pass</div><i class="ti ti-chevron-right fnl-arr"></i></div>
+              <div class="fnl"><div class="fnl-num">27</div><div class="fnl-lbl">Onsite</div><div class="fnl-conv">43% pass</div><i class="ti ti-chevron-right fnl-arr"></i></div>
+              <div class="fnl"><div class="fnl-num">9</div><div class="fnl-lbl">Offers</div><div class="fnl-conv">33% sent</div></div>
+            </div>
+            <div style="font-size:11.5px;color:#888;margin-top:10px;text-align:center">Average time to offer: <strong style="color:#191919">24 days</strong> · 6 days faster than your company avg</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3><i class="ti ti-user-plus"></i> Recent applicants</h3>
+            <a>View all →</a>
+          </div>
+          <div class="card-body">
+
+            <div class="cand">
+              <div class="cand-av" style="background:#534AB7">AK</div>
+              <div class="cand-info">
+                <div class="cand-name">
+                  <span class="nm">Aisha Khan</span>
+                  <div class="vid"><i class="ti ti-check"></i></div>
+                  <span class="flag-badge"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+                </div>
+                <div class="cand-role">Backend Engineer · 6 yrs · ex-Stripe</div>
+                <div class="cand-meta">Applied to <strong>Backend Engineer — Azure AI</strong> · 2h ago</div>
+              </div>
+              <span class="cand-stage st-app">Applied</span>
+            </div>
+
+            <div class="cand">
+              <div class="cand-av" style="background:#0C5C2E">SM</div>
+              <div class="cand-info">
+                <div class="cand-name">
+                  <span class="nm">Sofia Marin</span>
+                  <div class="vid"><i class="ti ti-check"></i></div>
+                  <span class="flag-badge"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+                  <span class="flag-badge"><img src="https://flagcdn.com/w40/es.png" alt="ES"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+                </div>
+                <div class="cand-role">Product Designer · 7 yrs · open to work</div>
+                <div class="cand-meta">Applied to <strong>Senior Designer — Teams</strong> · 5h ago</div>
+              </div>
+              <span class="cand-stage st-rev">Reviewing</span>
+            </div>
+
+            <div class="cand">
+              <div class="cand-av" style="background:#BA7517">TC</div>
+              <div class="cand-info">
+                <div class="cand-name">
+                  <span class="nm">Travis Coleman</span>
+                  <div class="vid"><i class="ti ti-check"></i></div>
+                  <span class="flag-badge"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#diamond-yellow"/></svg></span>
+                </div>
+                <div class="cand-role">DevOps Engineer · 12 yrs · IBEW background</div>
+                <div class="cand-meta">Applied to <strong>Site Reliability Engineer</strong> · 1d ago</div>
+              </div>
+              <span class="cand-stage st-int">Phone screen</span>
+            </div>
+
+            <div class="cand">
+              <div class="cand-av" style="background:#7F77DD">DA</div>
+              <div class="cand-info">
+                <div class="cand-name">
+                  <span class="nm">Daniel Avraham</span>
+                  <div class="vid"><i class="ti ti-check"></i></div>
+                  <span class="flag-badge"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+                  <span class="flag-badge"><img src="https://flagcdn.com/w40/il.png" alt="IL"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+                  <span class="flag-badge"><img src="https://flagcdn.com/w40/gb.png" alt="GB"><svg class="mk" viewBox="0 0 24 24"><use href="#circle-orange"/></svg></span>
+                </div>
+                <div class="cand-role">Operations Specialist · 8 yrs · cross-border ops</div>
+                <div class="cand-meta">Applied to <strong>Operations Manager — EMEA</strong> · 2d ago</div>
+              </div>
+              <span class="cand-stage st-off">Offer drafted</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div>
+
+        <div class="card profile-card">
+          <div class="pc-av">DR</div>
+          <div class="pc-name">Diana Reeves <div class="vid" style="width:16px;height:16px"><i class="ti ti-check" style="font-size:9px"></i></div></div>
+          <div class="pc-role">Senior Talent Partner · Microsoft</div>
+          <span class="pc-verified"><i class="ti ti-shield-check"></i> Verified recruiter · 4 yrs at Microsoft</span>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="padding:13px 16px"><h3><i class="ti ti-building"></i> Your employer</h3><a>View page →</a></div>
+          <div class="co-intent">
+            <div class="co-intent-head">
+              <div class="co-intent-logo">▦</div>
+              <div>
+                <div class="co-intent-name">Microsoft <span class="ver-emp"><i class="ti ti-rosette-discount-check"></i> Verified</span></div>
+                <div class="co-intent-tag">2,184 open roles · 24M followers</div>
+              </div>
+            </div>
+            <div class="co-intent-gauge-row">
+              <svg width="64" height="64" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#EAE8E1" stroke-width="6"/>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#1E9E54" stroke-width="6" stroke-linecap="round" stroke-dasharray="143 163" transform="rotate(-90 32 32)"/>
+                <text x="32" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#1E9E54">88</text>
+              </svg>
+              <div class="co-intent-gauge-info">
+                <div class="co-intent-num">88 / 100</div>
+                <div class="co-intent-lbl">Company Intent Score</div>
+                <div class="co-intent-desc">Microsoft's rolling 365-day hire-to-posting ratio. Candidates see this on every job your team posts.</div>
+              </div>
+            </div>
+            <div class="co-intent-foot">
+              <b>1,923</b> verified hires ÷ <b>2,184</b> jobs posted, rolling 365 days.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="padding:13px 16px"><h3><i class="ti ti-activity"></i> Recent activity</h3></div>
+          <div class="card-body" style="padding:13px 16px">
+            <div class="activity">
+              <div class="act-dot green"></div>
+              <div class="act-text"><strong>Aisha Khan</strong> applied to Backend Engineer — Azure AI<div class="act-time">2h ago</div></div>
+            </div>
+            <div class="activity">
+              <div class="act-dot"></div>
+              <div class="act-text"><strong>Daniel Avraham</strong> moved to Offer drafted<div class="act-time">5h ago</div></div>
+            </div>
+            <div class="activity">
+              <div class="act-dot amber"></div>
+              <div class="act-text"><strong>SRE</strong> req has been open 12 days — consider reviewing applicants<div class="act-time">1d ago</div></div>
+            </div>
+            <div class="activity">
+              <div class="act-dot green"></div>
+              <div class="act-text"><strong>Sofia Marin</strong> accepted your message<div class="act-time">1d ago</div></div>
+            </div>
+            <div class="activity">
+              <div class="act-dot grey"></div>
+              <div class="act-text">Microsoft company Intent Score updated to <strong>88</strong><div class="act-time">2d ago</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <i class="ti ti-bulb"></i>
+          <div>
+            <div class="tt">Tip · Discrimination-safe sourcing</div>
+            <div class="td">When sourcing in BelugaJobs, only flags relevant to a role's legal requirements are shown. You can adjust this in Settings → Flags shown on others' profiles.</div>
+            <span class="tl">Open settings →</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

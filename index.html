@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BelugaJobs — Real jobs. Real people.</title>
+<meta name="description" content="BelugaJobs — the work platform where every account is identity-verified, every employer is verified, and every job posting has a transparent Intent Score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A66C2'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%90%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/[email protected]/dist/tabler-icons.min.css">
+<style>
+  html{scroll-behavior:smooth}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  :focus-visible{outline:2px solid #0A66C2;outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#191919;font-size:14px;line-height:1.5}
+.topnav{background:#fff;border-bottom:1px solid #e8e8e8;padding:0 32px;height:60px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;color:#0A66C2;cursor:pointer}
+.brand-mark{width:36px;height:36px;border-radius:9px;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px}
+.topnav-links{display:flex;gap:6px;margin-left:30px}
+.tnl{padding:8px 14px;font-size:14px;color:#444;cursor:pointer;border-radius:6px;font-weight:500}
+.tnl:hover{background:#F4F4F1;color:#191919}
+.topnav-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn-ghost{background:transparent;border:none;color:#444;font-size:14px;font-weight:600;cursor:pointer;padding:8px 14px}
+.btn-ghost:hover{color:#0A66C2}
+.btn-primary{background:#0A66C2;color:#fff;border:none;border-radius:24px;padding:9px 22px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.btn-primary:hover{background:#0856A6}
+.btn-outline{background:#fff;color:#0A66C2;border:1.5px solid #0A66C2;border-radius:24px;padding:8px 18px;font-size:14px;font-weight:600;cursor:pointer}
+.hero{padding:60px 32px 70px;background:linear-gradient(180deg,#F8FAFC 0%,#fff 100%);position:relative;overflow:hidden}
+.hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:#EAF1F8;border:1px solid #BDD3EA;color:#08396B;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:14px;margin-bottom:16px}
+.hero-eyebrow i{font-size:13px}
+.hero-title{font-size:46px;font-weight:700;line-height:1.08;letter-spacing:-.02em;color:#0F1828;margin-bottom:14px}
+.hero-title em{font-style:normal;color:#0A66C2;background:linear-gradient(120deg,#0A66C2 0%,#1E9E54 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:17px;color:#4A5568;line-height:1.55;margin-bottom:24px;max-width:520px}
+.hero-cta{display:flex;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.hero-cta .btn-primary{padding:12px 26px;font-size:15px;border-radius:26px}
+.hero-cta .btn-outline{padding:11px 22px;font-size:15px;border-radius:26px}
+.hero-trust{display:flex;align-items:center;gap:18px;font-size:13px;color:#666;flex-wrap:wrap}
+.hero-trust .ht{display:flex;align-items:center;gap:5px}
+.hero-trust i{color:#1E9E54;font-size:16px}
+.avatar-stack{display:flex;margin-right:5px}
+.av-st{width:24px;height:24px;border-radius:50%;border:2px solid #fff;margin-right:-6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:600}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px}
+.bg-shape{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#E8F1FA 0%,#F0F8F5 60%,transparent 100%);z-index:0}
+.mock-card{background:#fff;border:1px solid #E0E5EB;border-radius:14px;box-shadow:0 8px 32px rgba(10,30,60,.08);width:340px;position:relative;z-index:1;overflow:hidden}
+.mock-cover{height:64px;background:linear-gradient(135deg,#0A66C2 0%,#1E9E54 100%)}
+.mock-body{padding:0 18px 16px;margin-top:-30px}
+.mock-av{width:60px;height:60px;border-radius:50%;background:#B8546F;border:3px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px}
+.mock-name-row{display:flex;align-items:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.mock-name{font-size:17px;font-weight:600}
+.vid{width:18px;height:18px;border-radius:50%;background:#0A66C2;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vid i{font-size:10px;color:#fff}
+.mock-flags{display:inline-flex;align-items:flex-end;gap:5px;margin-left:1px}
+.flag-badge{display:inline-flex;align-items:flex-end;position:relative}
+.flag-badge img{width:22px;height:15px;object-fit:cover;border-radius:2px;border:1px solid rgba(0,0,0,.15);display:block}
+.flag-badge .mk{position:absolute;bottom:-5px;right:-5px;width:13px;height:13px}
+.mock-headline{font-size:13.5px;color:#191919;margin-top:5px}
+.mock-loc{font-size:12px;color:#999;margin-top:2px}
+.mock-divider{height:1px;background:#f0f0f0;margin:14px -18px}
+.mock-job{display:flex;align-items:center;gap:10px;padding:8px 0}
+.mock-job-logo{width:36px;height:36px;border-radius:7px;background:#0078D4;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.mj-info{flex:1;min-width:0}
+.mj-title{font-size:13px;font-weight:600;color:#0A66C2}
+.mj-co{font-size:11.5px;color:#666;display:flex;align-items:center;gap:5px}
+.ver-emp{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:600;color:#0C5C2E;background:#D4EDDA;border:1px solid #A8D5B5;border-radius:9px;padding:1px 6px}
+.ver-emp i{font-size:9px}
+.mj-intent{display:flex;flex-direction:column;align-items:center;background:#F0FBF5;border:1px solid #A8D5B5;border-radius:6px;padding:3px 7px;flex-shrink:0}
+.mj-intent-num{font-size:13px;font-weight:700;color:#1E7A44;line-height:1}
+.mj-intent-lbl{font-size:7.5px;font-weight:600;letter-spacing:.04em;color:#5A6A5A;text-transform:uppercase;margin-top:1px}
+.float-card{position:absolute;background:#fff;border:1px solid #E0E5EB;border-radius:12px;box-shadow:0 4px 18px rgba(10,30,60,.07);padding:11px 14px;display:flex;align-items:center;gap:9px;font-size:12.5px;z-index:2}
+.float-card .fc-ico{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.float-card .fc-ico i{font-size:15px;color:#fff}
+.float-card .fc-text{font-size:11.5px;font-weight:500}
+.float-card .fc-sub{font-size:10.5px;color:#888;margin-top:1px}
+.float-1{top:14%;left:-2%;animation:floatA 5s ease-in-out infinite}
+.float-2{bottom:14%;right:-4%;animation:floatB 6s ease-in-out infinite}
+.float-3{bottom:38%;left:-6%;animation:floatA 6.5s ease-in-out infinite reverse}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion: reduce){.float-1,.float-2,.float-3{animation:none}}
+.stats{padding:30px 32px;background:#0F1828;color:#fff}
+.stats-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat-num{font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.stat-num em{font-style:normal;color:#5DD698}
+.stat-lab{font-size:12.5px;color:#9AA8B5;margin-top:4px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.features{padding:80px 32px;background:#fff}
+.features-inner{max-width:1180px;margin:0 auto}
+.section-eyebrow{font-size:12.5px;color:#0A66C2;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:center;margin-bottom:10px}
+.section-title{font-size:36px;font-weight:700;line-height:1.15;letter-spacing:-.02em;text-align:center;color:#0F1828;margin-bottom:14px;max-width:760px;margin-left:auto;margin-right:auto}
+.section-sub{font-size:16px;color:#4A5568;text-align:center;max-width:600px;margin:0 auto 50px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feat-card{background:#fff;border:1px solid #E8EBF0;border-radius:14px;padding:24px}
+.feat-ico{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.feat-ico i{font-size:24px;color:#fff}
+.fi-blue{background:linear-gradient(135deg,#0A66C2 0%,#1A8AE0 100%)}
+.fi-green{background:linear-gradient(135deg,#1E9E54 0%,#2EC37A 100%)}
+.fi-purple{background:linear-gradient(135deg,#7C46C9 0%,#9968D6 100%)}
+.fi-amber{background:linear-gradient(135deg,#E0922A 0%,#F0B85E 100%)}
+.fi-teal{background:linear-gradient(135deg,#14A2A2 0%,#3CC0C0 100%)}
+.fi-red{background:linear-gradient(135deg,#B0231A 0%,#E0685E 100%)}
+.feat-title{font-size:18px;font-weight:600;margin-bottom:8px;color:#0F1828}
+.feat-desc{font-size:14px;color:#4A5568;line-height:1.55}
+.foryou{padding:80px 32px;background:linear-gradient(180deg,#F8FAFC 0%,#fff 100%)}
+.foryou-inner{max-width:1180px;margin:0 auto}
+.fy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fy-card{background:linear-gradient(180deg,#fff 0%,#F8FAFC 100%);border:1px solid #E0E5EB;border-radius:14px;padding:28px 24px;text-align:center;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.fy-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(10,30,60,.08)}
+.fy-ico{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.fy-ico i{font-size:30px;color:#fff}
+.fy-title{font-size:19px;font-weight:600;margin-bottom:8px;color:#0F1828}
+.fy-desc{font-size:13.5px;color:#4A5568;line-height:1.55;margin-bottom:18px}
+.fy-btn{display:inline-flex;align-items:center;gap:5px;color:#0A66C2;font-size:13.5px;font-weight:600;cursor:pointer}
+.fy-btn i{font-size:14px;transition:transform .15s}
+.fy-card:hover .fy-btn i{transform:translateX(3px)}
+.final-cta{padding:90px 32px;background:linear-gradient(135deg,#0F1828 0%,#1A2B3C 100%);color:#fff;text-align:center}
+.fc-eyebrow{font-size:12.5px;color:#5DD698;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.fc-title{font-size:42px;font-weight:700;line-height:1.15;letter-spacing:-.02em;max-width:720px;margin:0 auto 16px}
+.fc-sub{font-size:16px;color:#9AA8B5;max-width:540px;margin:0 auto 28px}
+.fc-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.fc-actions .btn-primary{padding:13px 30px;font-size:15px;border-radius:28px;background:#fff;color:#0F1828}
+.fc-actions .btn-primary:hover{background:#F4F4F1}
+.fc-actions .btn-outline-d{background:transparent;color:#fff;border:1.5px solid #5A6A7A;border-radius:28px;padding:12px 26px;font-size:15px;font-weight:600;cursor:pointer}
+.fc-actions .btn-outline-d:hover{border-color:#fff}
+.footer{padding:50px 32px 30px;background:#0A1320;color:#9AA8B5;font-size:13px}
+.footer-inner{max-width:1180px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:30px;margin-bottom:36px}
+.footer-brand .b-logo{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:#fff;margin-bottom:12px}
+.footer-brand .b-logo .lm{width:32px;height:32px;border-radius:8px;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.footer-brand .b-tag{font-size:13px;line-height:1.55;color:#9AA8B5;max-width:280px}
+.footer-col h5{font-size:12.5px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+.footer-col a{display:block;color:#9AA8B5;text-decoration:none;font-size:13px;margin-bottom:9px;cursor:pointer}
+.footer-col a:hover{color:#fff}
+.footer-bot{border-top:1px solid #1A2B3C;padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px}
+.footer-social{display:flex;gap:12px}
+.footer-social i{font-size:18px;cursor:pointer;color:#9AA8B5}
+.footer-social i:hover{color:#fff}
+@media (max-width:860px){.hero-inner{grid-template-columns:1fr}.hero-visual{display:none}.stats-inner{grid-template-columns:repeat(2,1fr)}.feat-grid,.fy-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.topnav-links{display:none}.hero-title{font-size:34px}.section-title,.fc-title{font-size:28px}}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="shield-green"><path d="M12 1.5 L21 5 V11.5 C21 16.5 17 20.5 12 22.8 C7 20.5 3 16.5 3 11.5 V5 Z" fill="#1E9E54" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+</svg>
+
+<h2 class="sr-only">BelugaJobs landing page</h2>
+
+<div class="topnav">
+  <div class="brand"><div class="brand-mark">🐋</div> BelugaJobs</div>
+  <div class="topnav-links">
+    <div class="tnl">For workers</div>
+    <div class="tnl">For employers</div>
+    <div class="tnl">How verification works</div>
+    <div class="tnl">Pricing</div>
+    <div class="tnl">About</div>
+  </div>
+  <div class="topnav-actions">
+    <button class="btn-ghost" data-nav="signin.html">Sign in</button>
+    <button class="btn-primary" data-nav="signin.html">Join free</button>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><i class="ti ti-shield-check"></i> Every account is identity-verified</div>
+      <h1 class="hero-title">Real jobs. Real people. <em>No ghost postings.</em></h1>
+      <p class="hero-sub">BelugaJobs is the work platform where every user proves they're real, every employer is verified, and every job posting has a transparent <strong>Intent Score</strong> showing how often it leads to an actual hire.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" data-nav="feed.html"><i class="ti ti-user-plus"></i> Find your next role</button>
+        <button class="btn-outline" data-nav="recruiter.html">For employers</button>
+      </div>
+      <div class="hero-trust">
+        <div class="ht">
+          <div class="avatar-stack">
+            <div class="av-st" style="background:#534AB7">AK</div>
+            <div class="av-st" style="background:#0C5C2E">SM</div>
+            <div class="av-st" style="background:#BA7517">TC</div>
+            <div class="av-st" style="background:#7F77DD">DA</div>
+          </div>
+          <span style="margin-left:5px">1.4M verified members</span>
+        </div>
+        <div class="ht"><i class="ti ti-rosette-discount-check"></i> 38,000+ verified employers</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="bg-shape"></div>
+      <div class="float-card float-1">
+        <div class="fc-ico" style="background:#1E9E54"><i class="ti ti-rosette-discount-check"></i></div>
+        <div><div class="fc-text">Identity verified</div><div class="fc-sub">via gov-issued ID + liveness</div></div>
+      </div>
+      <div class="float-card float-3">
+        <div class="fc-ico" style="background:#1E7A44"><i class="ti ti-target"></i></div>
+        <div><div class="fc-text">Intent Score 88/100</div><div class="fc-sub">Real hires, transparent</div></div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-cover"></div>
+        <div class="mock-body">
+          <div class="mock-av">LH</div>
+          <div class="mock-name-row">
+            <span class="mock-name">Lena Hoffmann</span>
+            <div class="vid"><i class="ti ti-check"></i></div>
+            <div class="mock-flags">
+              <span class="flag-badge"><img src="https://flagcdn.com/w40/de.png" alt="DE"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+              <span class="flag-badge"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+              <span class="flag-badge"><img src="https://flagcdn.com/w40/cl.png" alt="CL"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+            </div>
+          </div>
+          <div class="mock-headline">Senior Product Manager</div>
+          <div class="mock-loc">Berlin, Germany · Open to work</div>
+          <div class="mock-divider"></div>
+          <div class="mock-job">
+            <div class="mock-job-logo">▦</div>
+            <div class="mj-info"><div class="mj-title">Senior PM — Enterprise</div><div class="mj-co">Microsoft <span class="ver-emp"><i class="ti ti-rosette-discount-check"></i> Verified</span></div></div>
+            <div class="mj-intent"><div class="mj-intent-num">88</div><div class="mj-intent-lbl">Intent</div></div>
+          </div>
+          <div class="mock-job">
+            <div class="mock-job-logo" style="background:#635BFF">/</div>
+            <div class="mj-info"><div class="mj-title">Product Lead — Payments</div><div class="mj-co">Stripe <span class="ver-emp"><i class="ti ti-rosette-discount-check"></i> Verified</span></div></div>
+            <div class="mj-intent"><div class="mj-intent-num">91</div><div class="mj-intent-lbl">Intent</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-card float-2">
+        <div class="fc-ico" style="background:#EE8A1E"><i class="ti ti-shield-x"></i></div>
+        <div><div class="fc-text">Scam detected</div><div class="fc-sub">VPN, fake company, banned</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-inner">
+    <div><div class="stat-num">1.4<em>M</em></div><div class="stat-lab">Identity-verified members</div></div>
+    <div><div class="stat-num">38<em>K</em></div><div class="stat-lab">Verified employers</div></div>
+    <div><div class="stat-num"><em>0</em></div><div class="stat-lab">Tolerance for scams</div></div>
+    <div><div class="stat-num">87<em>%</em></div><div class="stat-lab">Avg. employer Intent Score</div></div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-inner">
+    <div class="section-eyebrow">What makes BelugaJobs different</div>
+    <h2 class="section-title">A job board where trust isn't optional</h2>
+    <p class="section-sub">Every signal you see is verifiable. Every shortcut a scammer would take is closed off by design.</p>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-ico fi-blue"><i class="ti ti-id-badge"></i></div><div class="feat-title">Identity-verified accounts</div><div class="feat-desc">Every member confirms their identity with a government-issued ID and liveness check. No anonymous accounts can post, comment, or message — only view.</div></div>
+      <div class="feat-card"><div class="feat-ico fi-green"><i class="ti ti-target"></i></div><div class="feat-title">Transparent Intent Score</div><div class="feat-desc">Each verified employer carries a rolling 365-day score showing verified hires divided by jobs posted. Ghost postings can't hide.</div></div>
+      <div class="feat-card"><div class="feat-ico fi-purple"><i class="ti ti-shield-check"></i></div><div class="feat-title">Verified recruiters only</div><div class="feat-desc">Recruiters get the badge only after their company confirms them through a verified admin. Typosquatted "Microsft" recruiters don't make it past the door.</div></div>
+      <div class="feat-card"><div class="feat-ico fi-teal"><i class="ti ti-map-pin-off"></i></div><div class="feat-title">Location & VPN detection</div><div class="feat-desc">When an account's IP doesn't match its stated location, viewers see a clear warning. Trust shouldn't depend on what someone claims about themselves.</div></div>
+      <div class="feat-card"><div class="feat-ico fi-amber"><i class="ti ti-flag"></i></div><div class="feat-title">Privacy-first work eligibility</div><div class="feat-desc">Show only verified work authorization by default. Specific citizenship details stay hidden unless legally required and certified — your privacy isn't a trade-off.</div></div>
+      <div class="feat-card"><div class="feat-ico fi-red"><i class="ti ti-ban"></i></div><div class="feat-title">Scam-resistant by design</div><div class="feat-desc">Bad actors get banned, not deleted — preserving evidence. Their posts stay, with violations clearly labeled, so the same scammer can't return under a new identity.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="foryou">
+  <div class="foryou-inner">
+    <div class="section-eyebrow">Built for everyone in the hiring chain</div>
+    <h2 class="section-title">One platform, one set of rules</h2>
+    <p class="section-sub">Whether you're searching, hiring, or representing your company, BelugaJobs gives you the same verified foundation.</p>
+    <div class="fy-grid">
+      <div class="fy-card" data-nav="feed.html"><div class="fy-ico" style="background:linear-gradient(135deg,#0A66C2 0%,#1A8AE0 100%)"><i class="ti ti-briefcase"></i></div><div class="fy-title">For job seekers</div><div class="fy-desc">Apply with confidence. Every employer is verified, every Intent Score is real, and your identity stays private until you choose to share.</div><span class="fy-btn">Find a role <i class="ti ti-arrow-right"></i></span></div>
+      <div class="fy-card" data-nav="recruiter.html"><div class="fy-ico" style="background:linear-gradient(135deg,#1E9E54 0%,#2EC37A 100%)"><i class="ti ti-users"></i></div><div class="fy-title">For recruiters</div><div class="fy-desc">Reach a verified-only talent pool. Get the verified-recruiter badge from your company's admin. Build trust through transparent metrics.</div><span class="fy-btn">Start recruiting <i class="ti ti-arrow-right"></i></span></div>
+      <div class="fy-card" data-nav="company-amazon.html"><div class="fy-ico" style="background:linear-gradient(135deg,#7C46C9 0%,#9968D6 100%)"><i class="ti ti-building"></i></div><div class="fy-title">For companies</div><div class="fy-desc">Get verified, control who recruits for you, and earn the Intent Score that proves your job postings lead to real hires.</div><span class="fy-btn">Claim your page <i class="ti ti-arrow-right"></i></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="fc-eyebrow">Free to join · Verification takes 2 minutes</div>
+  <h2 class="fc-title">Hiring without the noise. Job-seeking without the scams.</h2>
+  <p class="fc-sub">Join 1.4M verified members on the platform built around trust as a feature, not an afterthought.</p>
+  <div class="fc-actions">
+    <button class="btn-primary" data-nav="signin.html"><i class="ti ti-user-plus"></i> Join free</button>
+    <button class="btn-outline-d" data-nav="signin.html">Sign in</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="b-logo"><div class="lm">🐋</div> BelugaJobs</div>
+        <div class="b-tag">The work platform where trust is verified, not assumed. Built to end ghost jobs and scam recruiters.</div>
+      </div>
+      <div class="footer-col"><h5>Product</h5><a data-nav="feed.html">For workers</a><a data-nav="recruiter.html">For employers</a><a data-nav="recruiter.html">For recruiters</a><a data-nav="company-amazon.html">Intent Score</a><a data-nav="markers.html">Verification</a></div>
+      <div class="footer-col"><h5>Company</h5><a>About</a><a>Careers</a><a>Newsroom</a><a>Contact</a></div>
+      <div class="footer-col"><h5>Resources</h5><a data-nav="markers.html">Marker system</a><a>Trust & safety</a><a>Guidelines</a><a>Developers</a></div>
+      <div class="footer-col"><h5>Legal</h5><a>Terms</a><a>Privacy</a><a>Cookie policy</a><a>Accessibility</a></div>
+    </div>
+    <div class="footer-bot">
+      <span>© 2026 BelugaJobs, Inc. All rights reserved.</span>
+      <div class="footer-social"><i class="ti ti-brand-x"></i><i class="ti ti-brand-linkedin"></i><i class="ti ti-brand-instagram"></i><i class="ti ti-brand-youtube"></i></div>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

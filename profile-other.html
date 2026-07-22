@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile · BelugaJobs</title>
+<meta name="description" content="BelugaJobs — the work platform where every account is identity-verified, every employer is verified, and every job posting has a transparent Intent Score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A66C2'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%90%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/[email protected]/dist/tabler-icons.min.css">
+<style>
+  html{scroll-behavior:smooth}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  :focus-visible{outline:2px solid #0A66C2;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F3F2EF;color:#191919;font-size:14px}
+.nav{background:#fff;border-bottom:1px solid #e0e0e0;padding:0 16px;display:flex;align-items:center;gap:8px;height:52px}
+.nav-logo{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#0A66C2;margin-right:8px}
+.nav-logo-mark{width:30px;height:30px;border-radius:8px;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.nav-search{flex:1;max-width:220px;background:#EEF3F8;border:1px solid #dce6f1;border-radius:4px;padding:6px 10px;font-size:13px;color:#666;display:flex;align-items:center;gap:6px}
+.nav-search i{font-size:15px;color:#666}
+.nav-tabs{display:flex;margin-left:auto}
+.ntab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 12px;height:52px;font-size:11px;color:#666;cursor:pointer;border-bottom:2px solid transparent;min-width:60px}
+.ntab i{font-size:20px}
+.ntab.active{color:#191919;border-bottom-color:#191919}
+.nbadge{background:#C60C30;color:#fff;font-size:9px;border-radius:8px;padding:1px 4px;margin-left:2px;vertical-align:top}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:#C0DD97;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#27500A;cursor:pointer}
+.page{max-width:860px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 280px;gap:10px;align-items:start}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;margin-bottom:10px}
+.cover{height:130px;background:#2C5E8A;position:relative;overflow:hidden}
+.profile-top{padding:0 20px 14px}
+.avatar-wrap{position:relative;width:90px;height:90px;margin-top:-45px;margin-bottom:8px}
+.avatar-circle{width:90px;height:90px;border-radius:50%;background:#fff;border:3px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.avatar-inner{width:84px;height:84px;border-radius:50%;background:#7F77DD;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;color:#fff}
+.online-dot{position:absolute;bottom:6px;right:6px;width:14px;height:14px;border-radius:50%;background:#888780;border:2px solid #fff}
+.name-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.pname{font-size:20px;font-weight:600;color:#191919}
+.vid{width:20px;height:20px;border-radius:50%;background:#0A66C2;display:flex;align-items:center;justify-content:center}
+.vid i{font-size:10px;color:#fff}
+.flag-badge{display:inline-flex;align-items:flex-end;position:relative;margin-right:3px}
+.flag-badge img{width:26px;height:18px;object-fit:cover;border-radius:2px;border:1px solid rgba(0,0,0,.15);display:block}
+.flag-badge .fd{position:absolute;bottom:-4px;right:-5px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center}
+.fd i{font-size:7px;color:#fff}
+.fd-green{background:#1A8A4A}
+.fd-lime{background:#7DA614}
+.fd-orange{background:#E0922A}
+.fcard{border:1px solid #e0e0e0;border-radius:6px;padding:10px 12px;display:flex;align-items:center;gap:10px;min-width:172px;background:#fff}
+.fcard-g{background:#EFFAF2;border-color:#A8D9B8}
+.fcard-l{background:#F6FAE4;border-color:#CFDD86}
+.fcard-o{background:#FDF5EA;border-color:#EFCD96}
+.fcard-flag{position:relative;flex-shrink:0}
+.fcard-flag img{width:36px;height:24px;object-fit:cover;border-radius:3px;border:1px solid rgba(0,0,0,.12);display:block}
+.fcard-flag .fd-lg{position:absolute;bottom:-4px;right:-6px;width:16px;height:16px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center}
+.fd-lg i{font-size:8px;color:#fff}
+.fcard-country{font-size:13px;font-weight:600}
+.fcard-status{font-size:11px;margin-top:2px}
+.fc-g .fcard-country{color:#0C5C2E}.fc-g .fcard-status{color:#1A8A4A}
+.fc-l .fcard-country{color:#4A5A0C}.fc-l .fcard-status{color:#6B8A12}
+.fc-o .fcard-country{color:#7A4E0C}.fc-o .fcard-status{color:#A86C16}
+.status-pill{border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:3px;margin-left:auto;white-space:nowrap}
+.sp-g{background:#D2EDDB;color:#0C5C2E}
+.sp-l{background:#E8F0C4;color:#4A5A0C}
+.sp-o{background:#FBECD4;color:#7A4E0C}
+.sp-g i,.sp-l i,.sp-o i{font-size:10px}
+.headline{font-size:14px;color:#191919;margin-bottom:6px}
+.subloc{font-size:13px;color:#666;margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.subloc a{color:#0A66C2;font-size:13px;cursor:pointer}
+.about-btn{color:#0A66C2;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;background:#EEF3F8;border:1px solid #C3D9EF;border-radius:16px;padding:3px 11px}
+.about-btn:hover{background:#E0ECF8}
+.about-btn i{font-size:14px}
+.conn-link{color:#666;font-size:13px;font-weight:400}
+.mutual{display:flex;align-items:center;gap:6px;font-size:12px;color:#666;margin-bottom:10px}
+.mutual-faces{display:flex}
+.mface{width:18px;height:18px;border-radius:50%;border:1px solid #fff;margin-right:-4px;background:#C0DD97;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:600;color:#27500A}
+.bprimary{background:#0A66C2;color:#fff;border:none;border-radius:20px;padding:7px 18px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+.bsecondary{background:#fff;color:#0A66C2;border:1.5px solid #0A66C2;border-radius:20px;padding:6px 16px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+.bicon{background:#fff;border:1.5px solid #666;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#666;font-size:16px}
+.eligibility-panel{padding:14px 20px;border-top:1px solid #e0e0e0}
+.flag-grid{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.legend-bar{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#666}
+.lb-item{display:flex;align-items:center;gap:5px}
+.lb-dot{width:10px;height:10px;border-radius:50%}
+.sec-title{font-size:16px;font-weight:600;color:#191919;margin-bottom:12px}
+.post{padding:14px 0;border-top:1px solid #e8e8e8}
+.post:first-of-type{border-top:none;padding-top:0}
+.post-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.post-av{width:42px;height:42px;border-radius:50%;background:#7F77DD;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#fff;flex-shrink:0}
+.post-name{font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px}
+.post-meta{font-size:12px;color:#999;margin-top:1px}
+.post-body{font-size:14px;color:#191919;line-height:1.6;margin-bottom:10px}
+.post-stats{font-size:12px;color:#999;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.post-actions{display:flex;gap:0;border-top:1px solid #f0f0f0;padding-top:6px}
+.pact{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px;font-size:13px;color:#666;cursor:pointer;border-radius:4px}
+.pact:hover{background:#f3f2ef}
+.pact i{font-size:17px}
+.exp-item{display:flex;gap:12px;padding:12px 0;border-top:1px solid #e8e8e8}
+.exp-item:first-child{border-top:none;padding-top:0}
+.exp-logo{width:44px;height:44px;border-radius:4px;background:#EEF3F8;border:1px solid #dce6f1;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#0A66C2;flex-shrink:0}
+.exp-title{font-size:14px;font-weight:600;margin-bottom:1px}
+.exp-company{font-size:13px;color:#666;margin-bottom:1px}
+.exp-date{font-size:12px;color:#999}
+.exp-desc{font-size:13px;color:#444;line-height:1.55;margin-top:5px}
+.skill-chip{display:inline-flex;align-items:center;font-size:13px;padding:5px 12px;border-radius:20px;border:1px solid #e0e0e0;color:#444;margin:3px;background:#fff;cursor:default}
+.skill-chip:hover{border-color:#0A66C2;color:#0A66C2;background:#EEF3F8}
+.side-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:14px 16px;margin-bottom:10px}
+.side-title{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.open-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid #e0e0e0;color:#444;margin:3px;background:#F3F2EF}
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding-top:50px;z-index:50}
+.modal-overlay.show{display:flex}
+.about-modal{background:#000;color:#fff;border-radius:16px;width:380px;max-width:90%;overflow:hidden}
+.about-head{display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid #2f3336}
+.about-head i{font-size:20px;cursor:pointer}
+.about-title{font-size:18px;font-weight:700}
+.about-prof{text-align:center;padding:18px 16px 8px}
+.about-av{width:64px;height:64px;border-radius:50%;background:#7F77DD;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;margin:0 auto 8px}
+.about-name{font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px}
+.about-handle{font-size:14px;color:#71767b}
+.about-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid #2f3336}
+.about-row .ar-ico{font-size:21px;color:#71767b;flex-shrink:0}
+.ar-label{font-size:15px;font-weight:400;color:#e7e9ea}
+.ar-value{font-size:14px;color:#71767b;margin-top:1px}
+.ar-warn{font-size:18px;color:#71767b;margin-left:auto}
+</style>
+
+<h2 class="sr-only">BelugaJobs profile of Daniel Avraham viewed by another user in normal mode — work authorization shown as verified, self-attested, or seeking sponsorship</h2>
+
+<div class="nav">
+  <div class="nav-logo"><div class="nav-logo-mark">🐋</div> BelugaJobs</div>
+  <div class="nav-search"><i class="ti ti-search" aria-hidden="true"></i> Search people, jobs, companies…</div>
+  <div class="nav-tabs">
+    <div class="ntab"><i class="ti ti-home" aria-hidden="true"></i> Home</div>
+    <div class="ntab"><i class="ti ti-users" aria-hidden="true"></i> Network</div>
+    <div class="ntab active"><i class="ti ti-briefcase" aria-hidden="true"></i> Jobs</div>
+    <div class="ntab"><i class="ti ti-message" aria-hidden="true"></i> Messages <span class="nbadge">2</span></div>
+    <div class="ntab"><i class="ti ti-bell" aria-hidden="true"></i> Alerts</div>
+    <div class="nav-avatar">JO</div>
+  </div>
+</div>
+
+<div style="background:#F3F2EF;padding-bottom:24px;position:relative">
+<div class="page">
+  <div>
+    <div class="card">
+      <div class="cover">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.12" viewBox="0 0 800 130" preserveAspectRatio="none">
+          <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0L0 0 0 40" fill="none" stroke="#fff" stroke-width="0.8"/></pattern></defs>
+          <rect width="800" height="130" fill="url(#g)"/>
+        </svg>
+      </div>
+      <div class="profile-top">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between">
+          <div class="avatar-wrap">
+            <div class="avatar-circle"><div class="avatar-inner">DA</div></div>
+            <div class="online-dot"></div>
+          </div>
+          <div style="display:flex;gap:6px;padding-bottom:4px">
+            <button class="bsecondary"><i class="ti ti-message" aria-hidden="true"></i> Message</button>
+            <button class="bprimary"><i class="ti ti-user-plus" aria-hidden="true"></i> Connect</button>
+            <button class="bicon" aria-label="More"><i class="ti ti-dots" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="name-row">
+          <span class="pname">Daniel Avraham</span>
+          <div class="vid" title="Identity verified"><i class="ti ti-check" aria-hidden="true"></i></div>
+          <div style="display:flex;align-items:flex-end;gap:6px;margin-left:2px">
+            <span class="flag-badge"><img src="https://flagcdn.com/w40/il.png" alt="Israel flag" width="26" height="18"><span class="fd fd-green"><i class="ti ti-check" aria-hidden="true"></i></span></span>
+            <span class="flag-badge"><img src="https://flagcdn.com/w40/us.png" alt="United States flag" width="26" height="18"><span class="fd fd-green"><i class="ti ti-check" aria-hidden="true"></i></span></span>
+            <span class="flag-badge"><img src="https://flagcdn.com/w40/au.png" alt="Australia flag" width="26" height="18"><span class="fd fd-lime"><i class="ti ti-point" aria-hidden="true"></i></span></span>
+            <span class="flag-badge"><img src="https://flagcdn.com/w40/gb.png" alt="United Kingdom flag" width="26" height="18"><span class="fd fd-orange"><i class="ti ti-dots" aria-hidden="true"></i></span></span>
+          </div>
+        </div>
+        <div class="headline">Operations Specialist · Open to International Opportunities</div>
+        <div class="subloc">
+          <span>United States</span> ·
+          <a>Contact info</a> ·
+          <span class="about-btn" onclick="document.getElementById('about-modal').classList.add('show')"><i class="ti ti-info-circle" aria-hidden="true"></i> About this account</span>
+        </div>
+        <div class="subloc"><span class="conn-link">312 connections</span> · <span style="color:#999">Joined August 2023</span></div>
+        <div class="mutual" style="margin-top:4px">
+          <div class="mutual-faces"><div class="mface">RK</div></div>
+          <span>Rachel Klein is a mutual connection</span>
+        </div>
+      </div>
+
+      <div class="eligibility-panel">
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#666;margin-bottom:10px">Work eligibility</div>
+        <div class="flag-grid">
+          <div class="fcard fcard-g fc-g">
+            <div class="fcard-flag"><img src="https://flagcdn.com/w80/il.png" alt="Israel flag" width="36" height="24"><span class="fd-lg fd-green"><i class="ti ti-check" aria-hidden="true"></i></span></div>
+            <div><div class="fcard-country">Israel</div><div class="fcard-status">Work authorization verified</div></div>
+            <span class="status-pill sp-g"><i class="ti ti-circle-check"></i> Verified</span>
+          </div>
+          <div class="fcard fcard-g fc-g">
+            <div class="fcard-flag"><img src="https://flagcdn.com/w80/us.png" alt="US flag" width="36" height="24"><span class="fd-lg fd-green"><i class="ti ti-check" aria-hidden="true"></i></span></div>
+            <div><div class="fcard-country">United States</div><div class="fcard-status">Work authorization verified</div></div>
+            <span class="status-pill sp-g"><i class="ti ti-circle-check"></i> Verified</span>
+          </div>
+          <div class="fcard fcard-l fc-l">
+            <div class="fcard-flag"><img src="https://flagcdn.com/w80/au.png" alt="Australia flag" width="36" height="24"><span class="fd-lg fd-lime"><i class="ti ti-point" aria-hidden="true"></i></span></div>
+            <div><div class="fcard-country">Australia</div><div class="fcard-status">Work auth self-attested</div></div>
+            <span class="status-pill sp-l"><i class="ti ti-circle-dot"></i> Self-attested</span>
+          </div>
+          <div class="fcard fcard-o fc-o">
+            <div class="fcard-flag"><img src="https://flagcdn.com/w80/gb.png" alt="UK flag" width="36" height="24"><span class="fd-lg fd-orange"><i class="ti ti-dots" aria-hidden="true"></i></span></div>
+            <div><div class="fcard-country">United Kingdom</div><div class="fcard-status">Open to sponsorship</div></div>
+            <span class="status-pill sp-o"><i class="ti ti-briefcase"></i> Seeking sponsorship</span>
+          </div>
+        </div>
+        <div class="legend-bar">
+          <span class="lb-item"><span class="lb-dot" style="background:#1A8A4A"></span> Work authorization verified</span>
+          <span class="lb-item"><span class="lb-dot" style="background:#7DA614"></span> Self-attested</span>
+          <span class="lb-item"><span class="lb-dot" style="background:#E0922A"></span> Seeking sponsorship</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px 20px">
+      <div class="sec-title">Posts</div>
+      <div class="post">
+        <div class="post-head">
+          <div class="post-av">DA</div>
+          <div style="flex:1"><div class="post-name">Daniel Avraham <div class="vid" style="width:15px;height:15px"><i class="ti ti-check" style="font-size:8px" aria-hidden="true"></i></div></div><div class="post-meta">Operations Specialist · 4d</div></div>
+          <i class="ti ti-dots" style="color:#999;cursor:pointer" aria-hidden="true"></i>
+        </div>
+        <div class="post-body">Wrapped up a cross-border logistics project spanning 3 continents this quarter. The biggest lesson: time zones are a feature, not a bug — someone on the team is always awake to keep things moving. Proud of what we shipped. 🌍</div>
+        <div class="post-stats"><i class="ti ti-thumb-up" style="font-size:13px;color:#0A66C2" aria-hidden="true"></i> 248 · 41 comments</div>
+        <div class="post-actions"><div class="pact"><i class="ti ti-thumb-up" aria-hidden="true"></i> Like</div><div class="pact"><i class="ti ti-message-2" aria-hidden="true"></i> Comment</div><div class="pact"><i class="ti ti-share-3" aria-hidden="true"></i> Share</div><div class="pact"><i class="ti ti-send" aria-hidden="true"></i> Send</div></div>
+      </div>
+      <div class="post">
+        <div class="post-head">
+          <div class="post-av">DA</div>
+          <div style="flex:1"><div class="post-name">Daniel Avraham <div class="vid" style="width:15px;height:15px"><i class="ti ti-check" style="font-size:8px" aria-hidden="true"></i></div></div><div class="post-meta">Operations Specialist · 2w</div></div>
+          <i class="ti ti-dots" style="color:#999;cursor:pointer" aria-hidden="true"></i>
+        </div>
+        <div class="post-body">Exploring roles in the UK and would love to connect with teams open to sponsorship. Eight years in international operations, currently based in the US. Always happy to chat ops, supply chain, or relocation. DMs open!</div>
+        <div class="post-stats"><i class="ti ti-thumb-up" style="font-size:13px;color:#0A66C2" aria-hidden="true"></i> 156 · 33 comments · 7 reposts</div>
+        <div class="post-actions"><div class="pact"><i class="ti ti-thumb-up" aria-hidden="true"></i> Like</div><div class="pact"><i class="ti ti-message-2" aria-hidden="true"></i> Comment</div><div class="pact"><i class="ti ti-share-3" aria-hidden="true"></i> Share</div><div class="pact"><i class="ti ti-send" aria-hidden="true"></i> Send</div></div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px 20px">
+      <div class="sec-title">Experience</div>
+      <div class="exp-item">
+        <div class="exp-logo">GL</div>
+        <div>
+          <div class="exp-title">Operations Specialist</div>
+          <div class="exp-company">GlobalLink Logistics · New York, NY</div>
+          <div class="exp-date">Mar 2021 – Present · 4 yrs</div>
+          <div class="exp-desc">Managing supply-chain operations across North America, APAC, and EMEA. Reduced shipment delays 22% through carrier renegotiation.</div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-logo" style="background:#EEEDFE;border-color:#CECBF6;color:#534AB7">OC</div>
+        <div>
+          <div class="exp-title">Operations Coordinator</div>
+          <div class="exp-company">Oceanic Trade Co. · Sydney, Australia</div>
+          <div class="exp-date">Jun 2017 – Feb 2021 · 3 yrs 9 mos</div>
+          <div class="exp-desc">Coordinated freight and customs clearance for APAC import/export operations.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px 20px">
+      <div class="sec-title">Skills</div>
+      <div>
+        <span class="skill-chip">Supply chain</span><span class="skill-chip">Logistics</span><span class="skill-chip">Customs & trade</span>
+        <span class="skill-chip">Vendor management</span><span class="skill-chip">Process optimization</span><span class="skill-chip">SAP</span>
+        <span class="skill-chip">Hebrew</span><span class="skill-chip">English</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="side-card">
+      <div class="side-title">Open to</div>
+      <div>
+        <span class="open-chip"><i class="ti ti-briefcase" style="font-size:13px" aria-hidden="true"></i> Full-time roles</span>
+        <span class="open-chip"><i class="ti ti-world" style="font-size:13px" aria-hidden="true"></i> International</span>
+        <span class="open-chip"><i class="ti ti-plane" style="font-size:13px" aria-hidden="true"></i> Open to relocation</span>
+        <span class="open-chip" style="background:#FDF5EA;border-color:#EFCD96;color:#7A4E0C"><i class="ti ti-files" style="font-size:13px" aria-hidden="true"></i> Open to UK sponsorship</span>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-title">People also viewed</div>
+      <div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #f0f0f0">
+        <div style="width:38px;height:38px;border-radius:50%;background:#D0E4F5;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#08396B;flex-shrink:0">RK</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Rachel Klein</div><div style="font-size:11px;color:#666">Logistics Manager at Maersk</div></div>
+        <button class="bsecondary" style="font-size:11px;padding:4px 10px;border-radius:16px">Connect</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #f0f0f0">
+        <div style="width:38px;height:38px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#534AB7;flex-shrink:0">TN</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Tom Nakamura</div><div style="font-size:11px;color:#666">Supply Chain Lead at DHL</div></div>
+        <button class="bsecondary" style="font-size:11px;padding:4px 10px;border-radius:16px">Connect</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="about-modal" class="modal-overlay">
+  <div class="about-modal">
+    <div class="about-head"><i class="ti ti-x" onclick="document.getElementById('about-modal').classList.remove('show')" aria-label="Close"></i><span class="about-title">About this account</span></div>
+    <div class="about-prof">
+      <div class="about-av">DA</div>
+      <div class="about-name">Daniel Avraham <div class="vid" style="width:16px;height:16px"><i class="ti ti-check" style="font-size:9px" aria-hidden="true"></i></div></div>
+      <div class="about-handle">@danielavraham</div>
+    </div>
+    <div class="about-row"><i class="ti ti-calendar ar-ico" aria-hidden="true"></i><div><div class="ar-label">Date joined</div><div class="ar-value">August 2023</div></div></div>
+    <div class="about-row"><i class="ti ti-map-pin ar-ico" aria-hidden="true"></i><div><div class="ar-label">Account based in</div><div class="ar-value">United States</div></div><i class="ti ti-shield ar-warn" title="Inferred from IP address" aria-hidden="true"></i></div>
+    <div class="about-row"><i class="ti ti-rosette-discount-check ar-ico" aria-hidden="true"></i><div><div class="ar-label">Identity verified</div><div class="ar-value">Since August 2023</div></div></div>
+    <div class="about-row"><i class="ti ti-world ar-ico" aria-hidden="true"></i><div><div class="ar-label">Connected via</div><div class="ar-value">United States App Store</div></div></div>
+    <div style="padding:12px 18px;font-size:12px;color:#71767b;border-top:1px solid #2f3336;line-height:1.5">Location is the country inferred from this account's aggregated IP addresses. City is never shown. A shield icon appears if a VPN or proxy may be affecting accuracy.</div>
+  </div>
+</div>
+
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs · BelugaJobs</title>
+<meta name="description" content="BelugaJobs — the work platform where every account is identity-verified, every employer is verified, and every job posting has a transparent Intent Score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A66C2'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%90%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/[email protected]/dist/tabler-icons.min.css">
+<style>
+  html{scroll-behavior:smooth}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  :focus-visible{outline:2px solid #0A66C2;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F3F2EF;color:#191919;font-size:14px}
+
+.nav{background:#fff;border-bottom:1px solid #e0e0e0;padding:0 16px;display:flex;align-items:center;gap:8px;height:52px}
+.nav-logo{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#0A66C2;margin-right:8px}
+.nav-logo-mark{width:30px;height:30px;border-radius:8px;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.nav-search{flex:1;max-width:220px;background:#EEF3F8;border:1px solid #dce6f1;border-radius:4px;padding:6px 10px;font-size:13px;color:#666;display:flex;align-items:center;gap:6px}
+.nav-search i{font-size:15px;color:#666}
+.nav-tabs{display:flex;margin-left:auto}
+.ntab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 12px;height:52px;font-size:11px;color:#666;cursor:pointer;border-bottom:2px solid transparent;min-width:60px}
+.ntab i{font-size:20px}
+.ntab.active{color:#191919;border-bottom-color:#191919}
+.nbadge{background:#C60C30;color:#fff;font-size:9px;border-radius:8px;padding:1px 4px;margin-left:2px;vertical-align:top}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:#C0DD97;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#27500A;cursor:pointer}
+
+.hero{background:#fff;border-bottom:1px solid #e0e0e0;padding:14px 16px}
+.hero-inner{max-width:1100px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search-field{flex:1;min-width:200px;border:1px solid #d0d0d0;border-radius:24px;padding:8px 14px;font-size:13px;display:flex;align-items:center;gap:8px;background:#fff}
+.search-field i{color:#666;font-size:16px}
+.search-field input{border:none;outline:none;flex:1;font-size:13px;background:transparent;font-family:inherit}
+.btn-search{background:#0A66C2;color:#fff;border:none;border-radius:24px;padding:8px 22px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+
+.page{max-width:1100px;margin:0 auto;padding:14px;display:grid;grid-template-columns:280px 1fr;gap:14px;align-items:start}
+
+.filters{background:#fff;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto}
+.filter-head{padding:13px 16px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between}
+.filter-head h3{font-size:14px;font-weight:600}
+.filter-head a{font-size:12px;color:#0A66C2;cursor:pointer}
+.fgroup{padding:12px 16px;border-bottom:1px solid #f0f0f0}
+.fgroup:last-child{border-bottom:none}
+.fgroup h4{font-weight:600;letter-spacing:.03em;color:#444;margin-bottom:8px;display:flex;align-items:center;gap:5px;text-transform:uppercase;font-size:11px}
+.fopt{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;color:#444;cursor:pointer}
+.fopt input[type="checkbox"]{width:14px;height:14px;cursor:pointer;accent-color:#0A66C2}
+.fopt input[type="radio"]{accent-color:#0A66C2}
+.fopt .count{margin-left:auto;font-size:11.5px;color:#999}
+
+/* Citizenship-restricted filter */
+.cit-restricted{border:1px solid #E0DED8;border-radius:8px;padding:10px 12px;background:#FBFAF6;transition:opacity .15s}
+.cit-restricted.disabled{opacity:.45;pointer-events:none}
+.cit-restricted.disabled .cit-enable-row{pointer-events:auto;opacity:1}
+.cit-enable-row{display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin-bottom:8px}
+.cit-enable-row input{margin-top:3px;width:14px;height:14px;accent-color:#0A66C2;cursor:pointer;flex-shrink:0}
+.cit-enable-row .lab{flex:1}
+.cit-enable-row .lab-title{font-size:12.5px;font-weight:600;color:#191919;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cit-enable-row .gov-pill{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:#5A4A1A;background:#F5E9C8;border:1px solid #E3D29A;border-radius:8px;padding:1px 6px;letter-spacing:.04em;text-transform:uppercase}
+.cit-enable-row .gov-pill i{font-size:10px}
+.cit-enable-row .lab-desc{font-size:11px;color:#777;margin-top:3px;line-height:1.4}
+.cit-select{width:100%;border:1px solid #d0d0d0;border-radius:6px;padding:6px 10px;font-size:12.5px;background:#fff;font-family:inherit;cursor:pointer}
+.cit-select:focus{outline:none;border-color:#0A66C2}
+.cit-hint{font-size:10.5px;color:#888;margin-top:5px;line-height:1.4;font-style:italic}
+
+/* Salary histogram */
+.salary-chart{margin-bottom:6px}
+.salary-bars{display:flex;align-items:flex-end;gap:2px;height:54px;padding:0 2px}
+.sbar{flex:1;background:#D8E5F5;border-radius:2px 2px 0 0;min-height:3px;transition:background .15s}
+.sbar.in-range{background:#0A66C2}
+.salary-range-input{position:relative;height:30px;margin:0 4px}
+.salary-range-input input[type="range"]{position:absolute;top:9px;left:0;width:100%;-webkit-appearance:none;appearance:none;background:transparent;pointer-events:none;height:12px}
+.salary-range-input input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #0A66C2;cursor:pointer;pointer-events:auto;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.salary-range-input input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #0A66C2;cursor:pointer;pointer-events:auto}
+.salary-track{position:absolute;top:13px;left:0;right:0;height:4px;background:#E0DED8;border-radius:2px}
+.salary-track-fill{position:absolute;top:0;height:100%;background:#0A66C2;border-radius:2px}
+.salary-vals{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:#0A66C2;margin-top:4px}
+.salary-axis{display:flex;justify-content:space-between;font-size:9.5px;color:#999;padding:0 2px;margin-top:-2px}
+
+.results{display:flex;flex-direction:column;gap:10px}
+.results-bar{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#666;padding:0 4px;margin-bottom:2px;flex-wrap:wrap;gap:8px}
+.results-count{font-size:14px;color:#191919}
+.results-count b{font-weight:600}
+.sort-pick{display:flex;align-items:center;gap:5px;font-size:13px;color:#444}
+.sort-pick select{border:1px solid #d0d0d0;border-radius:6px;padding:4px 8px;font-size:13px;background:#fff;font-family:inherit}
+
+.job{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.job:hover{border-color:#A8C4DE;box-shadow:0 2px 8px rgba(10,102,194,.06)}
+.job-logo{width:48px;height:48px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;letter-spacing:-.02em}
+.j-amazon{background:#232F3E;color:#FF9900}
+.j-stripe{background:#635BFF;color:#fff}
+.j-msft{background:#0078D4;color:#fff}
+.j-cw{background:#1E9E54;color:#fff}
+.j-google{background:#fff;color:#4285F4;border:1px solid #e0e0e0}
+
+.j-main{flex:1;min-width:0}
+.j-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.j-title{font-size:15px;font-weight:600;color:#0A66C2}
+.j-co{font-size:13px;color:#444;display:flex;align-items:center;gap:5px}
+.j-co .ver-emp{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#0C5C2E;background:#D4EDDA;border:1px solid #A8D5B5;border-radius:10px;padding:1px 7px}
+.j-co .ver-emp i{font-size:10px}
+.j-meta{font-size:12.5px;color:#666;margin-top:4px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.j-meta .dot{color:#bbb}
+.j-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.j-tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#444;background:#F3F2EF;border:1px solid #e0e0e0;border-radius:14px;padding:2px 9px}
+.j-tag i{font-size:12px}
+.j-tag.flag-tag{padding:1px 8px 1px 4px}
+.j-tag.flag-tag img{width:16px;height:11px;object-fit:cover;border-radius:1.5px;border:0.5px solid rgba(0,0,0,.1)}
+.j-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.j-applicants{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:#0C5C2E;font-weight:500}
+.j-applicants i{font-size:13px}
+.j-applicants.lots{color:#7A4E0C}
+.j-applicants.lots i{color:#A86C16}
+
+.j-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.j-intent{display:flex;flex-direction:column;align-items:center;background:#F6F8F4;border:1px solid #DEE6D6;border-radius:8px;padding:6px 10px;min-width:64px}
+.j-intent.high{background:#F0FBF5;border-color:#A8D5B5}
+.j-intent.mid{background:#FBF7F0;border-color:#EADFC8}
+.j-intent-num{font-size:17px;font-weight:700;color:#1E7A44;line-height:1}
+.j-intent.mid .j-intent-num{color:#7A4E0C}
+.j-intent-lbl{font-size:9px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5A6A5A;margin-top:2px}
+.j-intent.mid .j-intent-lbl{color:#7A6A4E}
+.j-save{background:#fff;border:1.5px solid #d0d0d0;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#666;font-size:16px}
+.j-save:hover{border-color:#0A66C2;color:#0A66C2}
+
+.posted{font-size:11.5px;color:#999;white-space:nowrap}
+
+.saved{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:13px 16px;margin-bottom:12px}
+.saved h3{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.saved h3 i{color:#0A66C2}
+.saved-list{display:flex;flex-wrap:wrap;gap:6px}
+.saved-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;background:#EAF1F8;border:1px solid #BDD3EA;color:#08396B;border-radius:14px;padding:3px 10px;cursor:pointer}
+.saved-chip:hover{background:#D8E5F5}
+.saved-chip .new{background:#0A66C2;color:#fff;font-size:9px;font-weight:700;border-radius:8px;padding:1px 5px}
+
+/* Location autocomplete suggestion */
+.loc-suggest{position:absolute;background:#fff;border:1px solid #d0d0d0;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-top:4px;font-size:12.5px;padding:4px 0;min-width:240px;display:none;z-index:10}
+.loc-suggest .ls-opt{padding:7px 12px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.loc-suggest .ls-opt:hover{background:#F4F8FC}
+.loc-suggest .ls-opt i{color:#888;font-size:14px}
+.loc-suggest .ls-group{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#999;padding:6px 12px 3px}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="shield-green"><path d="M12 1.5 L21 5 V11.5 C21 16.5 17 20.5 12 22.8 C7 20.5 3 16.5 3 11.5 V5 Z" fill="#1E9E54" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+</svg>
+
+<h2 class="sr-only">BelugaJobs worker job search with location-aware search, citizenship-restricted government jobs filter, salary histogram, and verification-driven filters removed from sidebar</h2>
+
+<div class="nav">
+  <div class="nav-logo"><div class="nav-logo-mark">🐋</div> BelugaJobs</div>
+  <div class="nav-search"><i class="ti ti-search" aria-hidden="true"></i> Search people, jobs, companies…</div>
+  <div class="nav-tabs">
+    <div class="ntab"><i class="ti ti-home" aria-hidden="true"></i> Home</div>
+    <div class="ntab"><i class="ti ti-users" aria-hidden="true"></i> Network</div>
+    <div class="ntab active"><i class="ti ti-briefcase" aria-hidden="true"></i> Jobs</div>
+    <div class="ntab"><i class="ti ti-message" aria-hidden="true"></i> Messages <span class="nbadge">2</span></div>
+    <div class="ntab"><i class="ti ti-bell" aria-hidden="true"></i> Alerts</div>
+    <div class="nav-avatar">JO</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="search-field"><i class="ti ti-briefcase" aria-hidden="true"></i><input placeholder="Job title, skill, or keyword" value="Software Engineer"></div>
+    <div class="search-field" style="position:relative;max-width:300px"><i class="ti ti-map-pin" aria-hidden="true"></i><input id="loc-input" placeholder="City, state, country, or remote" value="United States" onfocus="document.getElementById('loc-sug').style.display='block'" onblur="setTimeout(()=>document.getElementById('loc-sug').style.display='none',150)">
+      <div class="loc-suggest" id="loc-sug" style="top:100%;left:0;right:0">
+        <div class="ls-group">Recent</div>
+        <div class="ls-opt"><i class="ti ti-clock"></i> San Francisco Bay Area</div>
+        <div class="ls-opt"><i class="ti ti-clock"></i> New York, NY</div>
+        <div class="ls-group">Suggestions</div>
+        <div class="ls-opt"><i class="ti ti-home"></i> Remote — United States</div>
+        <div class="ls-opt"><i class="ti ti-map-pin"></i> Chicago, IL</div>
+        <div class="ls-opt"><i class="ti ti-map-pin"></i> Austin, TX</div>
+        <div class="ls-opt"><i class="ti ti-world"></i> Anywhere</div>
+      </div>
+    </div>
+    <button class="btn-search"><i class="ti ti-search" aria-hidden="true"></i> Search</button>
+  </div>
+</div>
+
+<div style="background:#F3F2EF;padding-bottom:24px">
+<div class="page">
+
+  <div class="filters">
+    <div class="filter-head">
+      <h3>Filters</h3>
+      <a>Reset all</a>
+    </div>
+
+    <!-- Work eligibility -->
+    <div class="fgroup">
+      <h4>Work eligibility for me</h4>
+      <label class="fopt"><input type="checkbox" checked> Matches my work auth <span class="count">512</span></label>
+      <label class="fopt"><input type="checkbox"> Sponsorship offered <span class="count">142</span></label>
+      <label class="fopt"><input type="checkbox"> Open to all work auth <span class="count">389</span></label>
+    </div>
+
+    <!-- Citizenship-restricted (government/cleared jobs) -->
+    <div class="fgroup">
+      <h4>Citizenship-restricted roles</h4>
+      <div class="cit-restricted disabled" id="cit-block">
+        <label class="cit-enable-row">
+          <input type="checkbox" id="cit-enable" onchange="document.getElementById('cit-block').classList.toggle('disabled',!this.checked)">
+          <div class="lab">
+            <div class="lab-title">Show jobs that require a specific citizenship <span class="gov-pill"><i class="ti ti-shield-star"></i> Gov / Cleared</span></div>
+            <div class="lab-desc">Mostly government, defense, and security-cleared positions where a specific citizenship is a legal requirement.</div>
+          </div>
+        </label>
+        <select class="cit-select">
+          <option>Any required citizenship</option>
+          <option>United States</option>
+          <option>Canada</option>
+          <option>European Union</option>
+          <option>United Kingdom</option>
+          <option>Australia</option>
+          <option>Germany</option>
+          <option>France</option>
+          <option>Japan</option>
+          <option>Singapore</option>
+          <option>Israel</option>
+          <option>South Korea</option>
+        </select>
+        <div class="cit-hint">Only roles whose employer has certified a legal requirement for this citizenship will show.</div>
+      </div>
+    </div>
+
+    <div class="fgroup">
+      <h4>Date posted</h4>
+      <label class="fopt"><input type="radio" name="date"> Past 24 hours <span class="count">94</span></label>
+      <label class="fopt"><input type="radio" name="date" checked> Past week <span class="count">512</span></label>
+      <label class="fopt"><input type="radio" name="date"> Past month <span class="count">1,847</span></label>
+      <label class="fopt"><input type="radio" name="date"> Any time</label>
+    </div>
+
+    <div class="fgroup">
+      <h4>Experience level</h4>
+      <label class="fopt"><input type="checkbox"> Internship <span class="count">28</span></label>
+      <label class="fopt"><input type="checkbox"> Entry level <span class="count">142</span></label>
+      <label class="fopt"><input type="checkbox" checked> Associate <span class="count">98</span></label>
+      <label class="fopt"><input type="checkbox" checked> Mid–Senior <span class="count">214</span></label>
+      <label class="fopt"><input type="checkbox"> Director <span class="count">18</span></label>
+    </div>
+
+    <div class="fgroup">
+      <h4>Job type</h4>
+      <label class="fopt"><input type="checkbox" checked> Full-time <span class="count">421</span></label>
+      <label class="fopt"><input type="checkbox"> Contract <span class="count">63</span></label>
+      <label class="fopt"><input type="checkbox"> Part-time <span class="count">19</span></label>
+      <label class="fopt"><input type="checkbox"> Internship <span class="count">9</span></label>
+    </div>
+
+    <div class="fgroup">
+      <h4>Remote</h4>
+      <label class="fopt"><input type="checkbox" checked> Remote <span class="count">298</span></label>
+      <label class="fopt"><input type="checkbox" checked> Hybrid <span class="count">137</span></label>
+      <label class="fopt"><input type="checkbox"> On-site <span class="count">77</span></label>
+    </div>
+
+    <!-- Salary with histogram -->
+    <div class="fgroup">
+      <h4>Salary range</h4>
+      <div class="salary-chart">
+        <div class="salary-bars" id="sal-bars">
+          <!-- 24 bars representing distribution; heights chosen to look like a typical salary distribution -->
+        </div>
+      </div>
+      <div class="salary-range-input">
+        <div class="salary-track"><div class="salary-track-fill" id="sal-fill" style="left:25%;right:30%"></div></div>
+        <input type="range" min="0" max="300" step="5" value="80" id="sal-min" oninput="updateSal()">
+        <input type="range" min="0" max="300" step="5" value="210" id="sal-max" oninput="updateSal()">
+      </div>
+      <div class="salary-vals"><span id="sal-min-lbl">$80k</span><span id="sal-max-lbl">$210k</span></div>
+      <div class="salary-axis"><span>$0k</span><span>$150k</span><span>$300k+</span></div>
+    </div>
+
+  </div>
+
+  <div class="results">
+
+    <div class="saved">
+      <h3><i class="ti ti-bookmark" aria-hidden="true"></i> Your saved searches</h3>
+      <div class="saved-list">
+        <span class="saved-chip">Software Engineer · Remote US <span class="new">12 new</span></span>
+        <span class="saved-chip">Frontend · Verified · 80+ Intent</span>
+        <span class="saved-chip">Full-stack · Chicago <span class="new">3 new</span></span>
+      </div>
+    </div>
+
+    <div class="results-bar">
+      <div class="results-count"><b>512</b> jobs in <b>United States</b></div>
+      <div class="sort-pick"><label for="srt">Sort by</label><select id="srt"><option>Most relevant</option><option>Most recent</option><option>Highest Intent</option><option>Salary (high to low)</option></select></div>
+    </div>
+
+    <div class="job">
+      <div class="job-logo j-stripe">/</div>
+      <div class="j-main">
+        <div class="j-title-row"><span class="j-title">Senior Backend Engineer — Payments</span></div>
+        <div class="j-co">Stripe <span class="ver-emp"><i class="ti ti-rosette-discount-check"></i> Verified employer</span></div>
+        <div class="j-meta">Remote (US)<span class="dot">·</span> Full-time<span class="dot">·</span> $190k–$245k<span class="dot">·</span> <span class="posted">Posted 6 hours ago</span></div>
+        <div class="j-tags">
+          <span class="j-tag"><i class="ti ti-home"></i> Remote</span>
+          <span class="j-tag"><i class="ti ti-stars"></i> Senior</span>
+          <span class="j-tag flag-tag"><img src="https://flagcdn.com/w40/us.png" alt="US"> Matches your work auth</span>
+        </div>
+        <div class="j-bottom">
+          <span class="j-applicants"><i class="ti ti-users"></i> 87 applicants <span style="color:#888;font-weight:400">· apply early</span></span>
+        </div>
+      </div>
+      <div class="j-right">
+        <div class="j-intent high"><div class="j-intent-num">91</div><div class="j-intent-lbl">Intent</div></div>
+        <button class="j-save" title="Save"><i class="ti ti-bookmark" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-logo j-msft">▦</div>
+      <div class="j-main">
+        <div class="j-title-row"><span class="j-title">Backend Engineer — Azure AI</span></div>
+        <div class="j-co">Microsoft <span class="ver-emp"><i class="ti ti-rosette-discount-check"></i> Verified employer</span></div>
+        <div class="j-meta">Remote (US)<span class="dot">·</span> Full-time<span class="dot">·</span> $160k–$220k<span class="dot">·</span> <span class="posted">Posted 1 day ago</span></div>
+        <div class="j-tags">
+          <span class="j-tag"><i class="ti ti-home"></i> Remote</span>
+          <span class="j-tag"><i class="ti ti-stars"></i> Mid–Senior</span>
+          <span class="j-tag flag-tag"><img src="https://flagcdn.com/w40/us.png" alt="US"> Matches your work auth</span>
+          <span class="j-tag" style="background:#E1F5EE;border-color:#A8D9B8;color:#0C5C2E"><i class="ti ti-user-check"></i> Posted by Diana Reeves</span>
+        </div>
+        <div class="j-bottom">
+          <span class="j-applicants"><i class="ti ti-users"></i> 412 applicants</span>
+        </div>
+      </div>
+      <div class="j-right">
+        <div class="j-intent high"><div class="j-intent-num">88</div><div class="j-intent-lbl">Intent</div></div>
+        <button class="j-save" title="Save"><i class="ti ti-bookmark" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-logo j-amazon">am</div>
+      <div class="j-main">
+        <div class="j-title-row"><span class="j-title">Software Development Engineer II — AWS</span></div>
+        <div class="j-co">Amazon <span class="ver-emp"><i class="ti ti-rosette-discount-check"></i> Verified employer</span></div>
+        <div class="j-meta">Seattle, WA (Hybrid)<span class="dot">·</span> Full-time<span class="dot">·</span> $145k–$210k<span class="dot">·</span> <span class="posted">Posted 2 days ago</span></div>
+        <div class="j-tags">
+          <span class="j-tag"><i class="ti ti-device-laptop"></i> Hybrid</span>
+          <span class="j-tag"><i class="ti ti-stars"></i> Mid–Senior</span>
+          <span class="j-tag flag-tag"><img src="https://flagcdn.com/w40/us.png" alt="US"> Matches your work auth</span>
+        </div>
+        <div class="j-bottom">
+          <span class="j-applicants"><i class="ti ti-users"></i> 1,284 applicants</span>
+        </div>
+      </div>
+      <div class="j-right">
+        <div class="j-intent high"><div class="j-intent-num">84</div><div class="j-intent-lbl">Intent</div></div>
+        <button class="j-save" title="Save"><i class="ti ti-bookmark" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-logo j-cw">cw</div>
+      <div class="j-main">
+        <div class="j-title-row"><span class="j-title">Full-Stack Engineer — Founding team</span></div>
+        <div class="j-co">CloudWave Labs <span class="ver-emp"><i class="ti ti-rosette-discount-check"></i> Verified employer</span></div>
+        <div class="j-meta">Remote (US)<span class="dot">·</span> Full-time<span class="dot">·</span> $130k–$175k + equity<span class="dot">·</span> <span class="posted">Posted 3 days ago</span></div>
+        <div class="j-tags">
+          <span class="j-tag"><i class="ti ti-home"></i> Remote</span>
+          <span class="j-tag"><i class="ti ti-stars"></i> Associate</span>
+          <span class="j-tag flag-tag"><img src="https://flagcdn.com/w40/us.png" alt="US"> Matches your work auth</span>
+          <span class="j-tag" style="background:#FBF1E3;border-color:#EFCD96;color:#7A4E0C"><i class="ti ti-files"></i> Sponsorship considered</span>
+        </div>
+        <div class="j-bottom">
+          <span class="j-applicants"><i class="ti ti-users"></i> 34 applicants <span style="color:#888;font-weight:400">· apply early</span></span>
+        </div>
+      </div>
+      <div class="j-right">
+        <div class="j-intent high"><div class="j-intent-num">96</div><div class="j-intent-lbl">Intent</div></div>
+        <button class="j-save" title="Save"><i class="ti ti-bookmark" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-logo j-google">G</div>
+      <div class="j-main">
+        <div class="j-title-row"><span class="j-title">Software Engineer III — Search</span></div>
+        <div class="j-co">Google <span class="ver-emp"><i class="ti ti-rosette-discount-check"></i> Verified employer</span></div>
+        <div class="j-meta">Mountain View, CA (On-site)<span class="dot">·</span> Full-time<span class="dot">·</span> $175k–$240k<span class="dot">·</span> <span class="posted">Posted 5 days ago</span></div>
+        <div class="j-tags">
+          <span class="j-tag"><i class="ti ti-building"></i> On-site</span>
+          <span class="j-tag"><i class="ti ti-stars"></i> Mid–Senior</span>
+          <span class="j-tag flag-tag"><img src="https://flagcdn.com/w40/us.png" alt="US"> Matches your work auth</span>
+        </div>
+        <div class="j-bottom">
+          <span class="j-applicants lots"><i class="ti ti-users"></i> 2,847 applicants <span style="color:#888;font-weight:400">· highly competitive</span></span>
+        </div>
+      </div>
+      <div class="j-right">
+        <div class="j-intent mid"><div class="j-intent-num">71</div><div class="j-intent-lbl">Intent</div></div>
+        <button class="j-save" title="Save"><i class="ti ti-bookmark" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;padding:10px">
+      <button style="border:1px solid #d0d0d0;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;color:#666">‹ Prev</button>
+      <span style="font-size:13px;color:#444">Page <b>1</b> of 42</span>
+      <button style="border:1px solid #0A66C2;background:#0A66C2;color:#fff;border-radius:6px;padding:5px 14px;cursor:pointer;font-weight:600">Next ›</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+// Salary histogram bars
+const heights=[6,9,14,22,32,46,58,72,85,93,100,96,88,72,58,44,32,24,16,11,8,6,5,4];
+const bars=document.getElementById('sal-bars');
+bars.innerHTML=heights.map((h,i)=>`<div class="sbar" data-i="${i}" style="height:${h}%"></div>`).join('');
+
+const minS=document.getElementById('sal-min');
+const maxS=document.getElementById('sal-max');
+function updateSal(){
+  let lo=parseInt(minS.value),hi=parseInt(maxS.value);
+  if(lo>hi-10){if(this===minS){lo=hi-10;minS.value=lo;}else{hi=lo+10;maxS.value=hi;}}
+  document.getElementById('sal-min-lbl').textContent='$'+lo+'k';
+  document.getElementById('sal-max-lbl').textContent=hi>=300?'$300k+':'$'+hi+'k';
+  const loPct=(lo/300)*100, hiPct=(hi/300)*100;
+  document.getElementById('sal-fill').style.left=loPct+'%';
+  document.getElementById('sal-fill').style.right=(100-hiPct)+'%';
+  document.querySelectorAll('.sbar').forEach((b,i)=>{
+    const c=(i+0.5)/heights.length*300;
+    b.classList.toggle('in-range', c>=lo && c<=hi);
+  });
+}
+updateSal();
+</script>
+
+<script src="site.js"></script>
+</body>
+</html>

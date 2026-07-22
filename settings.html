@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work status & verification · Settings · BelugaJobs</title>
+<meta name="description" content="BelugaJobs — the work platform where every account is identity-verified, every employer is verified, and every job posting has a transparent Intent Score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A66C2'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%90%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/[email protected]/dist/tabler-icons.min.css">
+<style>
+  html{scroll-behavior:smooth}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  :focus-visible{outline:2px solid #0A66C2;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F3F2EF;color:#191919;font-size:14px}
+.nav{background:#fff;border-bottom:1px solid #e0e0e0;padding:0 16px;display:flex;align-items:center;gap:8px;height:52px}
+.nav-logo{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#0A66C2}
+.nav-logo-mark{width:30px;height:30px;border-radius:8px;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.nav-tabs{display:flex;margin-left:auto}
+.ntab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 12px;height:52px;font-size:11px;color:#666;cursor:pointer;border-bottom:2px solid transparent;min-width:60px}
+.ntab i{font-size:20px}
+.ntab.active{color:#191919;border-bottom-color:#191919}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:#C0DD97;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#27500A;cursor:pointer}
+
+.page{max-width:1000px;margin:0 auto;padding:14px;display:grid;grid-template-columns:240px 1fr;gap:14px;align-items:start}
+.side{background:#fff;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;position:sticky;top:14px}
+.side-title{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#999;padding:14px 16px 6px}
+.side-item{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:13.5px;color:#444;cursor:pointer;border-left:3px solid transparent}
+.side-item i{font-size:17px;color:#777}
+.side-item:hover{background:#F6F5F1}
+.side-item.active{background:#EAF1F8;color:#0A66C2;border-left-color:#0A66C2;font-weight:600}
+.side-item.active i{color:#0A66C2}
+
+.main{display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden}
+.card-head{padding:16px 20px;border-bottom:1px solid #f0f0f0}
+.card-title{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card-sub{font-size:12.5px;color:#777;margin-top:3px;line-height:1.5}
+.card-body{padding:16px 20px}
+
+.view-toggle{display:flex;background:#F3F2EF;border:1px solid #E0DED8;border-radius:10px;padding:3px;width:fit-content}
+.vt-btn{padding:7px 16px;border:none;background:transparent;font-size:13px;font-weight:500;color:#666;cursor:pointer;border-radius:7px;display:flex;align-items:center;gap:6px}
+.vt-btn.active{background:#fff;color:#191919;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.vt-btn i{font-size:14px}
+
+.flag-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.frow{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:11px 12px;transition:background .15s,opacity .15s}
+.frow:hover{background:#FAF9F5}
+.frow.dragging{opacity:.5;background:#F0EEEA}
+.frow.hidden-flag{background:#F6F5F1;border-style:dashed}
+.frow.hidden-flag .frow-flag,.frow.hidden-flag .frow-info{opacity:.55}
+.frow.hidden-flag .hide-chip{display:inline-flex}
+.frow.eu-hidden{opacity:.35}
+.hide-chip{display:none;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#7A7870;background:#EFEDE8;border:1px solid #DAD7CF;border-radius:10px;padding:1px 7px;margin-left:5px}
+.hide-chip i{font-size:10px}
+.eu-chip{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#08396B;background:#D4E5F7;border:1px solid #A6C8EC;border-radius:10px;padding:1px 7px;margin-left:5px}
+.eu-chip i{font-size:10px}
+.drag-handle{color:#aaa;cursor:grab;font-size:18px;line-height:1;user-select:none}
+.frow-flag{position:relative;flex-shrink:0}
+.frow-flag img{width:32px;height:21px;object-fit:cover;border-radius:3px;border:1px solid rgba(0,0,0,.12);display:block}
+.frow-flag .mk{position:absolute;bottom:-5px;right:-5px;width:17px;height:17px}
+.frow-info{flex:1;min-width:0}
+.frow-country{font-size:13.5px;font-weight:600;display:flex;align-items:center;flex-wrap:wrap}
+.frow-status{font-size:11.5px;color:#777;margin-top:2px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.exp-pill{font-size:10.5px;font-weight:600;border-radius:10px;padding:1px 7px;display:inline-flex;align-items:center;gap:3px}
+.exp-ok{background:#E6F4EC;color:#1E7A44}
+.exp-soon{background:#FBF3E3;color:#7A6A2E}
+.exp-expired{background:#FBECE9;color:#8A2C20}
+.frow-actions{display:flex;align-items:center;gap:4px}
+.iconbtn{border:none;background:transparent;color:#666;cursor:pointer;width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.iconbtn:hover{background:#F0EFEB}
+.iconbtn.danger:hover{background:#FBECE9;color:#B0231A}
+
+.add-row{margin-top:10px}
+.btn-add{background:#fff;border:1.5px dashed #B0C8E2;color:#0A66C2;border-radius:8px;padding:11px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%;justify-content:center}
+.btn-add:hover{background:#F4F8FC}
+.btn-add i{font-size:16px}
+
+.eu-banner{background:linear-gradient(90deg,#EEF3F8 0%,#F4F8FC 100%);border:1px solid #BDD3EA;border-radius:8px;padding:12px 14px;margin-top:14px;display:flex;align-items:flex-start;gap:11px}
+.eu-banner-icon{width:36px;height:36px;border-radius:8px;background:#fff;border:1px solid #A6C8EC;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.eu-banner-icon img{width:30px;height:20px;object-fit:cover;border-radius:2px}
+.eu-banner-info{flex:1}
+.eu-banner-title{font-size:13px;font-weight:600;color:#08396B}
+.eu-banner-desc{font-size:11.5px;color:#3A5577;margin-top:3px;line-height:1.5}
+
+.tog-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid #f0f0f0}
+.tog-row:first-of-type{border-top:none;padding-top:4px}
+.tog-info{flex:1}
+.tog-label{font-size:13.5px;font-weight:600;color:#191919}
+.tog-desc{font-size:12px;color:#777;margin-top:3px;line-height:1.5}
+.switch{position:relative;width:42px;height:24px;border-radius:24px;background:#D8D6CF;cursor:pointer;flex-shrink:0;transition:background .15s;margin-top:2px}
+.switch.on{background:#0A66C2}
+.switch::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch.on::after{transform:translateX(18px)}
+
+.filter-mode{display:flex;gap:8px;margin-top:10px}
+.fm-card{flex:1;border:1.5px solid #e0e0e0;border-radius:8px;padding:11px 12px;cursor:pointer;background:#fff}
+.fm-card.active{border-color:#0A66C2;background:#F4F8FC}
+.fm-title{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.fm-title i{font-size:14px;color:#0A66C2}
+.fm-desc{font-size:11px;color:#777;margin-top:3px;line-height:1.4}
+.country-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cc{display:inline-flex;align-items:center;gap:5px;font-size:12px;background:#EAF1F8;border:1px solid #BDD3EA;color:#08396B;border-radius:18px;padding:4px 10px;cursor:pointer}
+.cc img{width:14px;height:10px;object-fit:cover;border-radius:1.5px}
+.cc .x{color:#0A66C2;font-size:13px;line-height:1}
+.cc-add{border:1px dashed #B0C8E2;background:#fff;color:#0A66C2}
+
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding-top:40px;z-index:50}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:12px;width:460px;max-width:92%;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.modal-head{padding:14px 18px;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:16px;font-weight:600}
+.modal-head .close{cursor:pointer;color:#888;font-size:18px}
+.modal-body{padding:16px 18px;max-height:560px;overflow-y:auto}
+.field{margin-bottom:14px}
+.field-label{font-size:12px;font-weight:600;color:#555;margin-bottom:5px;display:block}
+.field-input{width:100%;border:1px solid #d0d0d0;border-radius:6px;padding:8px 11px;font-size:13px;font-family:inherit;background:#fff}
+.field-input:focus{outline:none;border-color:#0A66C2}
+
+.country-select{position:relative}
+.cs-trigger{width:100%;border:1px solid #d0d0d0;border-radius:6px;padding:8px 11px;font-size:13px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:9px;justify-content:space-between}
+.cs-trigger:hover{border-color:#0A66C2}
+.cs-trigger .cs-left{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.cs-trigger img{width:22px;height:15px;object-fit:cover;border-radius:2px;border:1px solid rgba(0,0,0,.12);flex-shrink:0}
+.cs-trigger .cs-name{font-size:13px;color:#191919;flex:1;text-align:left}
+.cs-trigger .cs-placeholder{color:#999}
+.cs-trigger .cs-caret{color:#888;font-size:13px}
+.cs-menu{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid #d0d0d0;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:320px;z-index:5}
+.cs-menu.open{display:flex;flex-direction:column}
+.cs-search{padding:8px;border-bottom:1px solid #f0f0f0;position:relative}
+.cs-search input{width:100%;border:1px solid #e0e0e0;border-radius:6px;padding:6px 10px 6px 30px;font-size:12.5px;outline:none}
+.cs-search i{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:14px;color:#999}
+.cs-options{overflow-y:auto;padding:4px 0}
+.cs-opt{display:flex;align-items:center;gap:9px;padding:7px 12px;cursor:pointer;font-size:13px}
+.cs-opt:hover{background:#F4F8FC}
+.cs-opt img{width:22px;height:15px;object-fit:cover;border-radius:2px;border:1px solid rgba(0,0,0,.12);flex-shrink:0}
+.cs-empty{padding:14px;text-align:center;font-size:12px;color:#999}
+.cs-group-label{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#999;padding:8px 12px 4px;background:#F6F5F1}
+
+.status-opts{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.so{display:flex;align-items:center;gap:10px;border:1.5px solid #e0e0e0;border-radius:8px;padding:9px 11px;cursor:pointer;background:#fff}
+.so:hover{background:#F6F5F1}
+.so.sel{border-color:#0A66C2;background:#F4F8FC}
+.so-mk{width:18px;height:18px;flex-shrink:0}
+.so-title{font-size:13px;font-weight:600}
+.so-desc{font-size:11px;color:#777;margin-top:1px}
+.modal-foot{padding:12px 18px;border-top:1px solid #f0f0f0;display:flex;justify-content:flex-end;gap:8px}
+.btn-cancel{background:#fff;border:1px solid #d0d0d0;color:#444;border-radius:18px;padding:6px 16px;font-size:13px;cursor:pointer}
+.btn-save{background:#0A66C2;color:#fff;border:none;border-radius:18px;padding:6px 18px;font-size:13px;font-weight:600;cursor:pointer}
+
+.preview{background:#F8F7F3;border:1px dashed #cfccc3;border-radius:10px;padding:14px 16px;margin-top:14px}
+.preview-label{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#888;margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.preview-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.preview-name .n{font-size:16px;font-weight:600}
+.vid{width:18px;height:18px;border-radius:50%;background:#0A66C2;display:flex;align-items:center;justify-content:center}
+.vid i{font-size:9px;color:#fff}
+.pflag{display:inline-flex;align-items:flex-end;position:relative;margin-left:1px}
+.pflag img{width:24px;height:16px;object-fit:cover;border-radius:2px;border:1px solid rgba(0,0,0,.15);display:block}
+.pflag .mk{position:absolute;bottom:-4px;right:-4px;width:13px;height:13px}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="shield-blue"><path d="M12 1.5 L21 5 V11.5 C21 16.5 17 20.5 12 22.8 C7 20.5 3 16.5 3 11.5 V5 Z" fill="#1F6FD6" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="shield-purple"><path d="M12 1.5 L21 5 V11.5 C21 16.5 17 20.5 12 22.8 C7 20.5 3 16.5 3 11.5 V5 Z" fill="#7C46C9" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="shield-green"><path d="M12 1.5 L21 5 V11.5 C21 16.5 17 20.5 12 22.8 C7 20.5 3 16.5 3 11.5 V5 Z" fill="#1E9E54" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="shield-teal"><path d="M12 1.5 L21 5 V11.5 C21 16.5 17 20.5 12 22.8 C7 20.5 3 16.5 3 11.5 V5 Z" fill="#14A2A2" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="diamond-ltblue"><path d="M12 1.5 L22.5 12 L12 22.5 L1.5 12 Z" fill="#5E9BD6" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="diamond-ltpurple"><path d="M12 1.5 L22.5 12 L12 22.5 L1.5 12 Z" fill="#A981D6" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="diamond-yellow"><path d="M12 1.5 L22.5 12 L12 22.5 L1.5 12 Z" fill="#F0B82E" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="circle-orange"><circle cx="12" cy="12" r="10.6" fill="#EE8A1E" stroke="#fff" stroke-width="1.7"/><path d="M12 6.4 V13.2" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.35" fill="#fff"/></g>
+  </defs>
+</svg>
+
+<h2 class="sr-only">BelugaJobs Settings — country dropdown limited to passport-issuing countries plus Hong Kong, Macau, Vatican City; non-citizen national statuses added</h2>
+
+<div class="nav">
+  <div class="nav-logo"><div class="nav-logo-mark">🐋</div> BelugaJobs</div>
+  <div class="nav-tabs">
+    <div class="ntab"><i class="ti ti-home" aria-hidden="true"></i> Home</div>
+    <div class="ntab"><i class="ti ti-briefcase" aria-hidden="true"></i> Jobs</div>
+    <div class="ntab"><i class="ti ti-message" aria-hidden="true"></i> Messages</div>
+    <div class="ntab active"><i class="ti ti-settings" aria-hidden="true"></i> Settings</div>
+    <div class="nav-avatar">JO</div>
+  </div>
+</div>
+
+<div style="background:#F3F2EF;padding-bottom:24px;position:relative">
+<div class="page">
+
+  <div class="side">
+    <div class="side-title">Settings</div>
+    <div class="side-item"><i class="ti ti-user" aria-hidden="true"></i> Account</div>
+    <div class="side-item"><i class="ti ti-shield" aria-hidden="true"></i> Sign-in & security</div>
+    <div class="side-item"><i class="ti ti-eye" aria-hidden="true"></i> Visibility</div>
+    <div class="side-item"><i class="ti ti-lock" aria-hidden="true"></i> Privacy & data</div>
+    <div class="side-item active"><i class="ti ti-flag" aria-hidden="true"></i> Work status & verification</div>
+    <div class="side-item"><i class="ti ti-bell" aria-hidden="true"></i> Notifications</div>
+    <div class="side-item"><i class="ti ti-message-circle" aria-hidden="true"></i> Messaging</div>
+    <div class="side-item"><i class="ti ti-language" aria-hidden="true"></i> Language & region</div>
+    <div class="side-item"><i class="ti ti-credit-card" aria-hidden="true"></i> Subscription & billing</div>
+    <div class="side-item"><i class="ti ti-help" aria-hidden="true"></i> Help center</div>
+    <div class="side-item" style="color:#B0231A"><i class="ti ti-logout" style="color:#B0231A" aria-hidden="true"></i> Sign out</div>
+  </div>
+
+  <div class="main">
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><i class="ti ti-flag" style="color:#0A66C2" aria-hidden="true"></i> Work status & verification</div>
+        <div class="card-sub">Add the countries you can work in. Drag to reorder. Hide individual flags from your profile by clicking the eye icon on a row. Confirmed statuses require a verification document; if it expires, the status drops to self-attested and the flag stays on your profile until you re-verify or remove it.</div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:5px">Preview as</div>
+            <div class="view-toggle">
+              <button class="vt-btn active" id="vt-normal" onclick="setView('normal')"><i class="ti ti-eye" aria-hidden="true"></i> Normal view</button>
+              <button class="vt-btn" id="vt-cv" onclick="setView('cv')"><i class="ti ti-shield-lock" aria-hidden="true"></i> Citizenship view</button>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:#777;max-width:280px;text-align:right;line-height:1.5">This is how your flags appear to other people. <strong>Your own profile</strong> always shows you the full citizenship view.</div>
+        </div>
+
+        <div class="preview">
+          <div class="preview-label"><i class="ti ti-eye" aria-hidden="true"></i> Profile preview</div>
+          <div class="preview-name">
+            <span class="n">Jacob Orsay</span>
+            <div class="vid"><i class="ti ti-check" aria-hidden="true"></i></div>
+            <div id="preview-flags" style="display:flex;gap:5px;align-items:flex-end"></div>
+          </div>
+          <div style="font-size:11px;color:#999;margin-top:6px">Hidden flags don't appear in the preview.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Your flags</div>
+        <div class="card-sub">Drag the handle on the left to reorder. Click the eye icon on a row to hide that flag from your profile without removing it.</div>
+      </div>
+      <div class="card-body">
+
+        <div class="flag-list" id="flag-list">
+
+          <div class="frow" data-id="us" data-hidden="false" data-eu="false" draggable="true">
+            <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+            <div class="frow-flag"><img src="https://flagcdn.com/w80/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-blue"/></svg></div>
+            <div class="frow-info">
+              <div class="frow-country">United States <span class="hide-chip"><i class="ti ti-eye-off"></i> Hidden</span></div>
+              <div class="frow-status">Citizenship confirmed <span class="exp-pill exp-ok"><i class="ti ti-circle-check" aria-hidden="true"></i> Valid · expires Jun 2031</span></div>
+            </div>
+            <div class="frow-actions">
+              <button class="iconbtn" title="Edit"><i class="ti ti-pencil" aria-hidden="true"></i></button>
+              <button class="iconbtn" title="Hide on profile" onclick="toggleHide(this)"><i class="ti ti-eye" aria-hidden="true"></i></button>
+              <button class="iconbtn danger" title="Remove"><i class="ti ti-trash" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <div class="frow" data-id="pt" data-hidden="false" data-eu="true" draggable="true">
+            <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+            <div class="frow-flag"><img src="https://flagcdn.com/w80/pt.png" alt="PT"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-blue"/></svg></div>
+            <div class="frow-info">
+              <div class="frow-country">Portugal <span class="hide-chip"><i class="ti ti-eye-off"></i> Hidden</span></div>
+              <div class="frow-status">Citizenship confirmed <span class="exp-pill exp-soon"><i class="ti ti-clock" aria-hidden="true"></i> Expires in 47 days · re-verify soon</span></div>
+            </div>
+            <div class="frow-actions">
+              <button class="iconbtn" title="Edit"><i class="ti ti-pencil" aria-hidden="true"></i></button>
+              <button class="iconbtn" title="Hide on profile" onclick="toggleHide(this)"><i class="ti ti-eye" aria-hidden="true"></i></button>
+              <button class="iconbtn danger" title="Remove"><i class="ti ti-trash" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <div class="frow" data-id="ec" data-hidden="false" data-eu="false" draggable="true">
+            <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+            <div class="frow-flag"><img src="https://flagcdn.com/w80/ec.png" alt="EC"><svg class="mk" viewBox="0 0 24 24"><use href="#diamond-ltblue"/></svg></div>
+            <div class="frow-info">
+              <div class="frow-country">Ecuador <span class="hide-chip"><i class="ti ti-eye-off"></i> Hidden</span></div>
+              <div class="frow-status">Citizenship self-attested <span class="exp-pill exp-expired"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Document expired Mar 2026 — demoted from confirmed</span></div>
+            </div>
+            <div class="frow-actions">
+              <button class="iconbtn" title="Edit"><i class="ti ti-pencil" aria-hidden="true"></i></button>
+              <button class="iconbtn" title="Hide on profile" onclick="toggleHide(this)"><i class="ti ti-eye" aria-hidden="true"></i></button>
+              <button class="iconbtn danger" title="Remove"><i class="ti ti-trash" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <div class="frow" data-id="gb" data-hidden="false" data-eu="false" draggable="true">
+            <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+            <div class="frow-flag"><img src="https://flagcdn.com/w80/gb.png" alt="GB"><svg class="mk" viewBox="0 0 24 24"><use href="#circle-orange"/></svg></div>
+            <div class="frow-info">
+              <div class="frow-country">United Kingdom <span class="hide-chip"><i class="ti ti-eye-off"></i> Hidden</span></div>
+              <div class="frow-status">Seeking sponsorship</div>
+            </div>
+            <div class="frow-actions">
+              <button class="iconbtn" title="Edit"><i class="ti ti-pencil" aria-hidden="true"></i></button>
+              <button class="iconbtn" title="Hide on profile" onclick="toggleHide(this)"><i class="ti ti-eye" aria-hidden="true"></i></button>
+              <button class="iconbtn danger" title="Remove"><i class="ti ti-trash" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="eu-banner">
+          <div class="eu-banner-icon"><img src="https://flagcdn.com/w80/eu.png" alt="EU"></div>
+          <div class="eu-banner-info">
+            <div class="eu-banner-title">Display as EU / Schengen citizenship</div>
+            <div class="eu-banner-desc">You have at least one EU/Schengen citizenship (Portugal). You can replace all your EU/Schengen country flags with a single EU flag — useful if you want to signal EU/Schengen work eligibility without listing each member country individually.</div>
+            <div style="margin-top:8px;display:flex;align-items:center;gap:10px">
+              <div class="switch" id="eu-switch" onclick="toggleEU(this)"></div>
+              <span style="font-size:12px;color:#3A5577" id="eu-status">Off — your EU/Schengen flags display individually</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="add-row">
+          <button class="btn-add" onclick="document.getElementById('add-modal').classList.add('show')"><i class="ti ti-plus" aria-hidden="true"></i> Add a country</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Privacy & viewing</div>
+        <div class="card-sub">Control who can see your specific citizenship status and how you see other people's flags.</div>
+      </div>
+      <div class="card-body">
+        <div class="tog-row">
+          <div class="tog-info">
+            <div class="tog-label">Hide my citizenship status from citizenship-view viewers</div>
+            <div class="tog-desc">When on, people with citizenship view enabled still see only your normal-view flags. Your specific citizenship, residency, and work-auth types are never revealed to them.</div>
+          </div>
+          <div class="switch on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="tog-row">
+          <div class="tog-info">
+            <div class="tog-label">Enable citizenship view when viewing others</div>
+            <div class="tog-desc">Lets you see other people's specific status on their profiles and in the feed — but only if they haven't hidden it. Requires legal certification, access is logged. Your own profile always shows the full view when you view yourself.</div>
+          </div>
+          <div class="switch" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Flags shown on other people's profiles</div>
+        <div class="card-sub">Choose which flags you want to see on candidates and other users. Recruiters often limit this to the countries relevant to a specific role to avoid bias.</div>
+      </div>
+      <div class="card-body">
+        <div class="filter-mode">
+          <div class="fm-card active" id="fm-all" onclick="setFilter('all')">
+            <div class="fm-title"><i class="ti ti-world" aria-hidden="true"></i> Show all flags</div>
+            <div class="fm-desc">See every country flag on every profile.</div>
+          </div>
+          <div class="fm-card" id="fm-some" onclick="setFilter('some')">
+            <div class="fm-title"><i class="ti ti-filter" aria-hidden="true"></i> Show only selected countries</div>
+            <div class="fm-desc">See flags only for the countries you list below; others hidden.</div>
+          </div>
+        </div>
+        <div id="filter-countries" style="display:none;margin-top:14px">
+          <div style="font-size:12px;font-weight:600;color:#555;margin-bottom:6px">Visible flags on others' profiles</div>
+          <div class="country-chips">
+            <span class="cc"><img src="https://flagcdn.com/w40/us.png" alt="US"> United States <span class="x">×</span></span>
+            <span class="cc"><img src="https://flagcdn.com/w40/ca.png" alt="CA"> Canada <span class="x">×</span></span>
+            <span class="cc"><img src="https://flagcdn.com/w40/mx.png" alt="MX"> Mexico <span class="x">×</span></span>
+            <span class="cc cc-add"><i class="ti ti-plus" style="font-size:13px" aria-hidden="true"></i> Add country</span>
+          </div>
+          <div style="font-size:11.5px;color:#777;line-height:1.55;margin-top:10px;padding:9px 11px;background:#F4F8FC;border-left:3px solid #0A66C2;border-radius:6px">For roles open to specific countries, limit flag visibility to just those — this helps prevent unconscious bias on flags unrelated to the position.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Add modal -->
+<div id="add-modal" class="modal-bg">
+  <div class="modal">
+    <div class="modal-head"><h3>Add a country</h3><span class="close" onclick="document.getElementById('add-modal').classList.remove('show')"><i class="ti ti-x" aria-hidden="true"></i></span></div>
+    <div class="modal-body">
+
+      <div class="field">
+        <label class="field-label">Country</label>
+        <div class="country-select" id="country-select">
+          <div class="cs-trigger" onclick="toggleCS()">
+            <div class="cs-left" id="cs-display">
+              <span class="cs-placeholder">Select a country…</span>
+            </div>
+            <i class="ti ti-chevron-down cs-caret" aria-hidden="true"></i>
+          </div>
+          <div class="cs-menu" id="cs-menu">
+            <div class="cs-search"><i class="ti ti-search" aria-hidden="true"></i><input type="text" placeholder="Search countries…" oninput="filterCountries(this.value)" id="cs-search-input"></div>
+            <div class="cs-options" id="cs-options"></div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#999;margin-top:5px">Only entities that issue their own passport are listed.</div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Status</label>
+        <div class="status-opts" id="status-opts">
+          <div class="so sel" data-st="cit-conf"><svg class="so-mk" viewBox="0 0 24 24"><use href="#shield-blue"/></svg><div><div class="so-title">Confirm citizenship</div><div class="so-desc">Requires a passport or government-issued citizenship document.</div></div></div>
+          <div class="so" data-st="cit-att"><svg class="so-mk" viewBox="0 0 24 24"><use href="#diamond-ltblue"/></svg><div><div class="so-title">Self-attest citizenship</div><div class="so-desc">No document required. Shown as self-attested.</div></div></div>
+          <div class="so" data-st="ncn-conf"><svg class="so-mk" viewBox="0 0 24 24"><use href="#shield-purple"/></svg><div><div class="so-title">Confirm non-citizen national status</div><div class="so-desc">For people who are nationals but not citizens of a country (e.g. some U.S. territories). Requires supporting documentation.</div></div></div>
+          <div class="so" data-st="ncn-att"><svg class="so-mk" viewBox="0 0 24 24"><use href="#diamond-ltpurple"/></svg><div><div class="so-title">Self-attest non-citizen national status</div><div class="so-desc">No document required. Shown as self-attested.</div></div></div>
+          <div class="so" data-st="pr"><svg class="so-mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg><div><div class="so-title">Confirm permanent residency</div><div class="so-desc">Requires a permanent-residency document (e.g. green card).</div></div></div>
+          <div class="so" data-st="wa-conf"><svg class="so-mk" viewBox="0 0 24 24"><use href="#shield-teal"/></svg><div><div class="so-title">Confirm work authorization</div><div class="so-desc">Requires a work permit, visa, or employer letter.</div></div></div>
+          <div class="so" data-st="wa-att"><svg class="so-mk" viewBox="0 0 24 24"><use href="#diamond-yellow"/></svg><div><div class="so-title">Self-attest work authorization</div><div class="so-desc">No document required. Shown as self-attested.</div></div></div>
+          <div class="so" data-st="sp"><svg class="so-mk" viewBox="0 0 24 24"><use href="#circle-orange"/></svg><div><div class="so-title">Seeking sponsorship</div><div class="so-desc">You don't have work authorization yet and are open to sponsorship.</div></div></div>
+        </div>
+      </div>
+
+      <div class="field"><label class="field-label">Upload verification document</label><input class="field-input" type="file"><div style="font-size:11px;color:#777;margin-top:5px">Accepted: passport, national ID, visa, work permit, residency card.</div></div>
+      <div class="field"><label class="field-label">Document expiration date</label><input class="field-input" type="date" value="2034-08-15"><div style="font-size:11px;color:#777;margin-top:5px">When the document expires, your confirmed status drops to self-attested and stays on your profile until you re-verify.</div></div>
+
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="document.getElementById('add-modal').classList.remove('show')">Cancel</button>
+      <button class="btn-save" onclick="document.getElementById('add-modal').classList.remove('show')">Add country</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// EU/Schengen members (sovereign passport-issuers)
+const euSchengen=new Set(['at','be','bg','hr','cy','cz','dk','ee','fi','fr','de','gr','hu','is','ie','it','lv','li','lt','lu','mt','nl','no','pl','pt','ro','sk','si','es','se','ch']);
+
+// Passport-issuing entities only. Excludes US territories (Puerto Rico, Guam, American Samoa, USVI, NMI),
+// Faroe/Greenland (Danish passport), Cook/Niue (NZ passport), French overseas dpts (FR passport), etc.
+// Hong Kong (HKSAR passport), Macau (MSAR passport), Vatican City, and Palestine kept (issue own travel documents/passports).
+const countries=[
+{code:'af',name:'Afghanistan'},{code:'al',name:'Albania'},{code:'dz',name:'Algeria'},{code:'ad',name:'Andorra'},{code:'ao',name:'Angola'},{code:'ag',name:'Antigua and Barbuda'},{code:'ar',name:'Argentina'},{code:'am',name:'Armenia'},{code:'au',name:'Australia'},{code:'at',name:'Austria'},{code:'az',name:'Azerbaijan'},
+{code:'bs',name:'Bahamas'},{code:'bh',name:'Bahrain'},{code:'bd',name:'Bangladesh'},{code:'bb',name:'Barbados'},{code:'by',name:'Belarus'},{code:'be',name:'Belgium'},{code:'bz',name:'Belize'},{code:'bj',name:'Benin'},{code:'bt',name:'Bhutan'},{code:'bo',name:'Bolivia'},{code:'ba',name:'Bosnia and Herzegovina'},{code:'bw',name:'Botswana'},{code:'br',name:'Brazil'},{code:'bn',name:'Brunei'},{code:'bg',name:'Bulgaria'},{code:'bf',name:'Burkina Faso'},{code:'bi',name:'Burundi'},
+{code:'cv',name:'Cabo Verde'},{code:'kh',name:'Cambodia'},{code:'cm',name:'Cameroon'},{code:'ca',name:'Canada'},{code:'cf',name:'Central African Republic'},{code:'td',name:'Chad'},{code:'cl',name:'Chile'},{code:'cn',name:'China'},{code:'co',name:'Colombia'},{code:'km',name:'Comoros'},{code:'cg',name:'Congo (Brazzaville)'},{code:'cd',name:'Congo (Kinshasa)'},{code:'cr',name:'Costa Rica'},{code:'ci',name:'Côte d\'Ivoire'},{code:'hr',name:'Croatia'},{code:'cu',name:'Cuba'},{code:'cy',name:'Cyprus'},{code:'cz',name:'Czechia'},
+{code:'dk',name:'Denmark'},{code:'dj',name:'Djibouti'},{code:'dm',name:'Dominica'},{code:'do',name:'Dominican Republic'},
+{code:'ec',name:'Ecuador'},{code:'eg',name:'Egypt'},{code:'sv',name:'El Salvador'},{code:'gq',name:'Equatorial Guinea'},{code:'er',name:'Eritrea'},{code:'ee',name:'Estonia'},{code:'sz',name:'Eswatini'},{code:'et',name:'Ethiopia'},
+{code:'fj',name:'Fiji'},{code:'fi',name:'Finland'},{code:'fr',name:'France'},
+{code:'ga',name:'Gabon'},{code:'gm',name:'Gambia'},{code:'ge',name:'Georgia'},{code:'de',name:'Germany'},{code:'gh',name:'Ghana'},{code:'gr',name:'Greece'},{code:'gd',name:'Grenada'},{code:'gt',name:'Guatemala'},{code:'gn',name:'Guinea'},{code:'gw',name:'Guinea-Bissau'},{code:'gy',name:'Guyana'},
+{code:'ht',name:'Haiti'},{code:'hn',name:'Honduras'},{code:'hk',name:'Hong Kong'},{code:'hu',name:'Hungary'},
+{code:'is',name:'Iceland'},{code:'in',name:'India'},{code:'id',name:'Indonesia'},{code:'ir',name:'Iran'},{code:'iq',name:'Iraq'},{code:'ie',name:'Ireland'},{code:'il',name:'Israel'},{code:'it',name:'Italy'},
+{code:'jm',name:'Jamaica'},{code:'jp',name:'Japan'},{code:'jo',name:'Jordan'},
+{code:'kz',name:'Kazakhstan'},{code:'ke',name:'Kenya'},{code:'ki',name:'Kiribati'},{code:'xk',name:'Kosovo'},{code:'kw',name:'Kuwait'},{code:'kg',name:'Kyrgyzstan'},
+{code:'la',name:'Laos'},{code:'lv',name:'Latvia'},{code:'lb',name:'Lebanon'},{code:'ls',name:'Lesotho'},{code:'lr',name:'Liberia'},{code:'ly',name:'Libya'},{code:'li',name:'Liechtenstein'},{code:'lt',name:'Lithuania'},{code:'lu',name:'Luxembourg'},
+{code:'mo',name:'Macau'},{code:'mg',name:'Madagascar'},{code:'mw',name:'Malawi'},{code:'my',name:'Malaysia'},{code:'mv',name:'Maldives'},{code:'ml',name:'Mali'},{code:'mt',name:'Malta'},{code:'mh',name:'Marshall Islands'},{code:'mr',name:'Mauritania'},{code:'mu',name:'Mauritius'},{code:'mx',name:'Mexico'},{code:'fm',name:'Micronesia'},{code:'md',name:'Moldova'},{code:'mc',name:'Monaco'},{code:'mn',name:'Mongolia'},{code:'me',name:'Montenegro'},{code:'ma',name:'Morocco'},{code:'mz',name:'Mozambique'},{code:'mm',name:'Myanmar'},
+{code:'na',name:'Namibia'},{code:'nr',name:'Nauru'},{code:'np',name:'Nepal'},{code:'nl',name:'Netherlands'},{code:'nz',name:'New Zealand'},{code:'ni',name:'Nicaragua'},{code:'ne',name:'Niger'},{code:'ng',name:'Nigeria'},{code:'kp',name:'North Korea'},{code:'mk',name:'North Macedonia'},{code:'no',name:'Norway'},
+{code:'om',name:'Oman'},
+{code:'pk',name:'Pakistan'},{code:'pw',name:'Palau'},{code:'ps',name:'Palestine'},{code:'pa',name:'Panama'},{code:'pg',name:'Papua New Guinea'},{code:'py',name:'Paraguay'},{code:'pe',name:'Peru'},{code:'ph',name:'Philippines'},{code:'pl',name:'Poland'},{code:'pt',name:'Portugal'},
+{code:'qa',name:'Qatar'},
+{code:'ro',name:'Romania'},{code:'ru',name:'Russia'},{code:'rw',name:'Rwanda'},
+{code:'kn',name:'Saint Kitts and Nevis'},{code:'lc',name:'Saint Lucia'},{code:'vc',name:'Saint Vincent and the Grenadines'},{code:'ws',name:'Samoa'},{code:'sm',name:'San Marino'},{code:'st',name:'Sao Tome and Principe'},{code:'sa',name:'Saudi Arabia'},{code:'sn',name:'Senegal'},{code:'rs',name:'Serbia'},{code:'sc',name:'Seychelles'},{code:'sl',name:'Sierra Leone'},{code:'sg',name:'Singapore'},{code:'sk',name:'Slovakia'},{code:'si',name:'Slovenia'},{code:'sb',name:'Solomon Islands'},{code:'so',name:'Somalia'},{code:'za',name:'South Africa'},{code:'kr',name:'South Korea'},{code:'ss',name:'South Sudan'},{code:'es',name:'Spain'},{code:'lk',name:'Sri Lanka'},{code:'sd',name:'Sudan'},{code:'sr',name:'Suriname'},{code:'se',name:'Sweden'},{code:'ch',name:'Switzerland'},{code:'sy',name:'Syria'},
+{code:'tw',name:'Taiwan'},{code:'tj',name:'Tajikistan'},{code:'tz',name:'Tanzania'},{code:'th',name:'Thailand'},{code:'tl',name:'Timor-Leste'},{code:'tg',name:'Togo'},{code:'to',name:'Tonga'},{code:'tt',name:'Trinidad and Tobago'},{code:'tn',name:'Tunisia'},{code:'tr',name:'Turkey'},{code:'tm',name:'Turkmenistan'},{code:'tv',name:'Tuvalu'},
+{code:'ug',name:'Uganda'},{code:'ua',name:'Ukraine'},{code:'ae',name:'United Arab Emirates'},{code:'gb',name:'United Kingdom'},{code:'us',name:'United States'},{code:'uy',name:'Uruguay'},{code:'uz',name:'Uzbekistan'},
+{code:'vu',name:'Vanuatu'},{code:'va',name:'Vatican City'},{code:'ve',name:'Venezuela'},{code:'vn',name:'Vietnam'},
+{code:'ye',name:'Yemen'},
+{code:'zm',name:'Zambia'},{code:'zw',name:'Zimbabwe'}
+].sort((a,b)=>a.name.localeCompare(b.name));
+
+function renderCountryOptions(filter=''){
+  const f=filter.toLowerCase();
+  const filtered=countries.filter(c=>c.name.toLowerCase().includes(f));
+  const opts=document.getElementById('cs-options');
+  if(filtered.length===0){opts.innerHTML='<div class="cs-empty">No countries found</div>';return;}
+  const isEUSel=(c)=>euSchengen.has(c.code);
+  const euList=filtered.filter(isEUSel);
+  const otherList=filtered.filter(c=>!isEUSel(c));
+  let html='';
+  if(!filter){
+    if(euList.length){
+      html+='<div class="cs-group-label">European Union / Schengen</div>';
+      html+=euList.map(c=>`<div class="cs-opt" onclick="pickCountry('${c.code}','${c.name.replace(/'/g,"&#39;")}')"><img src="https://flagcdn.com/w40/${c.code}.png" alt=""> <span>${c.name}</span></div>`).join('');
+    }
+    html+='<div class="cs-group-label">Other countries</div>';
+    html+=otherList.map(c=>`<div class="cs-opt" onclick="pickCountry('${c.code}','${c.name.replace(/'/g,"&#39;")}')"><img src="https://flagcdn.com/w40/${c.code}.png" alt=""> <span>${c.name}</span></div>`).join('');
+  } else {
+    html=filtered.map(c=>`<div class="cs-opt" onclick="pickCountry('${c.code}','${c.name.replace(/'/g,"&#39;")}')"><img src="https://flagcdn.com/w40/${c.code}.png" alt=""> <span>${c.name}${isEUSel(c)?' ':''}</span></div>`).join('');
+  }
+  opts.innerHTML=html;
+}
+function toggleCS(){
+  const menu=document.getElementById('cs-menu');
+  const open=menu.classList.toggle('open');
+  if(open){renderCountryOptions();document.getElementById('cs-search-input').focus();}
+}
+function filterCountries(v){renderCountryOptions(v);}
+function pickCountry(code,name){
+  document.getElementById('cs-display').innerHTML=`<img src="https://flagcdn.com/w40/${code}.png" alt=""><span class="cs-name">${name}${euSchengen.has(code)?' ':''}</span>`;
+  document.getElementById('cs-menu').classList.remove('open');
+  document.getElementById('cs-search-input').value='';
+}
+document.addEventListener('click',e=>{
+  if(!document.getElementById('country-select').contains(e.target)){document.getElementById('cs-menu').classList.remove('open');}
+});
+
+document.querySelectorAll('#status-opts .so').forEach(o=>{
+  o.addEventListener('click',()=>{
+    document.querySelectorAll('#status-opts .so').forEach(x=>x.classList.remove('sel'));
+    o.classList.add('sel');
+  });
+});
+
+const allFlags=[
+  {cc:'us',cv:'shield-blue',nv:'shield-green',eu:false},
+  {cc:'pt',cv:'shield-blue',nv:'shield-green',eu:true},
+  {cc:'ec',cv:'diamond-ltblue',nv:'diamond-yellow',eu:false},
+  {cc:'gb',cv:'circle-orange',nv:'circle-orange',eu:false}
+];
+let currentView='normal';
+let euConsolidated=false;
+
+function renderPreview(){
+  const pf=document.getElementById('preview-flags');
+  const list=document.getElementById('flag-list');
+  const ordered=Array.from(list.querySelectorAll('.frow')).map(r=>({id:r.dataset.id,hidden:r.dataset.hidden==='true',eu:r.dataset.eu==='true'}));
+  let visible=ordered.filter(x=>!x.hidden).map(x=>({...allFlags.find(f=>f.cc===x.id),eu:x.eu}));
+
+  if(euConsolidated){
+    const euMember=visible.find(f=>f.eu);
+    visible=visible.filter(f=>!f.eu);
+    if(euMember){
+      visible.unshift({cc:'eu',cv:euMember.cv,nv:euMember.nv});
+    }
+  }
+
+  if(visible.length===0){pf.innerHTML='<span style="font-size:11.5px;color:#999;font-style:italic">No flags shown</span>';return;}
+  pf.innerHTML=visible.map(f=>{
+    const m=currentView==='cv'?f.cv:f.nv;
+    return `<span class="pflag"><img src="https://flagcdn.com/w40/${f.cc}.png" alt=""><svg class="mk" viewBox="0 0 24 24"><use href="#${m}"/></svg></span>`;
+  }).join('');
+}
+function setView(m){
+  currentView=m;
+  document.getElementById('vt-normal').classList.toggle('active',m==='normal');
+  document.getElementById('vt-cv').classList.toggle('active',m==='cv');
+  renderPreview();
+}
+function setFilter(m){
+  document.getElementById('fm-all').classList.toggle('active',m==='all');
+  document.getElementById('fm-some').classList.toggle('active',m==='some');
+  document.getElementById('filter-countries').style.display=m==='some'?'block':'none';
+}
+function toggleHide(btn){
+  const row=btn.closest('.frow');
+  const isHidden=row.dataset.hidden==='true';
+  const newState=!isHidden;
+  row.dataset.hidden=newState?'true':'false';
+  row.classList.toggle('hidden-flag',newState);
+  const i=btn.querySelector('i');
+  if(newState){i.classList.remove('ti-eye');i.classList.add('ti-eye-off');btn.title='Show on profile';}
+  else{i.classList.add('ti-eye');i.classList.remove('ti-eye-off');btn.title='Hide on profile';}
+  renderPreview();
+}
+function toggleEU(sw){
+  sw.classList.toggle('on');
+  euConsolidated=sw.classList.contains('on');
+  document.getElementById('eu-status').textContent=euConsolidated?'On — your EU/Schengen flags collapse into a single EU flag':'Off — your EU/Schengen flags display individually';
+  document.querySelectorAll('.frow').forEach(r=>{
+    if(r.dataset.eu==='true'){r.classList.toggle('eu-hidden',euConsolidated);}
+  });
+  renderPreview();
+}
+const list=document.getElementById('flag-list');
+let dragged=null;
+list.querySelectorAll('.frow').forEach(row=>{
+  row.addEventListener('dragstart',e=>{dragged=row;row.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+  row.addEventListener('dragend',()=>{row.classList.remove('dragging');dragged=null;renderPreview();});
+  row.addEventListener('dragover',e=>{
+    e.preventDefault();
+    if(!dragged||dragged===row)return;
+    const rect=row.getBoundingClientRect();
+    const after=(e.clientY-rect.top)>rect.height/2;
+    list.insertBefore(dragged,after?row.nextSibling:row);
+  });
+});
+renderPreview();
+</script>
+
+<script src="site.js"></script>
+</body>
+</html>

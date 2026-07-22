@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backend Engineer — Azure AI · BelugaJobs</title>
+<meta name="description" content="BelugaJobs — the work platform where every account is identity-verified, every employer is verified, and every job posting has a transparent Intent Score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A66C2'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%90%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/[email protected]/dist/tabler-icons.min.css">
+<style>
+  html{scroll-behavior:smooth}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  :focus-visible{outline:2px solid #0A66C2;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F3F2EF;color:#191919;font-size:14px}
+
+.nav{background:#fff;border-bottom:1px solid #e0e0e0;padding:0 16px;display:flex;align-items:center;gap:8px;height:52px}
+.nav-logo{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#0A66C2;margin-right:8px}
+.nav-logo-mark{width:30px;height:30px;border-radius:8px;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.nav-search{flex:1;max-width:220px;background:#EEF3F8;border:1px solid #dce6f1;border-radius:4px;padding:6px 10px;font-size:13px;color:#666;display:flex;align-items:center;gap:6px}
+.nav-search i{font-size:15px;color:#666}
+.nav-tabs{display:flex;margin-left:auto}
+.ntab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 12px;height:52px;font-size:11px;color:#666;cursor:pointer;border-bottom:2px solid transparent;min-width:60px}
+.ntab i{font-size:20px}
+.ntab.active{color:#191919;border-bottom-color:#191919}
+.nbadge{background:#C60C30;color:#fff;font-size:9px;border-radius:8px;padding:1px 4px;margin-left:2px;vertical-align:top}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:#C0DD97;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#27500A;cursor:pointer}
+
+.crumb{max-width:1080px;margin:0 auto;padding:12px 14px 0;font-size:12.5px;color:#666;display:flex;align-items:center;gap:6px}
+.crumb a{color:#0A66C2;cursor:pointer}
+.crumb i{font-size:13px;color:#bbb}
+
+.page{max-width:1080px;margin:0 auto;padding:10px 14px;display:grid;grid-template-columns:1fr 320px;gap:14px;align-items:start}
+
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden}
+
+/* Job hero */
+.job-hero{padding:18px 22px}
+.jh-top{display:flex;gap:14px;align-items:flex-start}
+.jh-logo{width:62px;height:62px;border-radius:10px;background:#0078D4;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:700;flex-shrink:0}
+.jh-info{flex:1;min-width:0}
+.jh-title{font-size:22px;font-weight:600;color:#191919;line-height:1.25;margin-bottom:3px}
+.jh-co-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:#444}
+.jh-co{color:#0A66C2;font-weight:500;cursor:pointer}
+.ver-emp{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#0C5C2E;background:#D4EDDA;border:1px solid #A8D5B5;border-radius:10px;padding:1px 7px}
+.ver-emp i{font-size:10px}
+.jh-loc{font-size:13px;color:#666;margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.jh-loc .dot{color:#bbb}
+.jh-stats{display:flex;gap:14px;font-size:12.5px;color:#666;margin-top:9px;flex-wrap:wrap;align-items:center}
+.jh-stats .stat{display:flex;align-items:center;gap:5px}
+.jh-stats i{font-size:14px;color:#888}
+
+.jh-actions{display:flex;gap:8px;margin-top:14px;align-items:center}
+.bprimary{background:#0A66C2;color:#fff;border:none;border-radius:24px;padding:9px 22px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.bprimary i{font-size:14px}
+.bsecondary{background:#fff;color:#0A66C2;border:1.5px solid #0A66C2;border-radius:24px;padding:8px 20px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+.bicon{background:#fff;border:1.5px solid #d0d0d0;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#666;font-size:17px}
+
+.match-banner{background:#F0FBF5;border-top:1px solid #A8D5B5;border-bottom:1px solid #A8D5B5;padding:10px 22px;display:flex;align-items:center;gap:9px;font-size:13px;color:#0C5C2E}
+.match-banner i{font-size:17px}
+.match-banner img{width:18px;height:12px;object-fit:cover;border-radius:2px;border:1px solid rgba(0,0,0,.12)}
+
+/* Posted by box */
+.posted-by{padding:16px 22px;border-top:1px solid #f0f0f0}
+.pb-label{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#999;margin-bottom:9px}
+.pb-card{display:flex;align-items:center;gap:12px;background:#F9FBFD;border:1px solid #D8E5F0;border-radius:10px;padding:11px 13px}
+.pb-av{width:48px;height:48px;border-radius:50%;background:#0A66C2;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:16px;flex-shrink:0}
+.pb-info{flex:1;min-width:0}
+.pb-name-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pb-name{font-size:14.5px;font-weight:600;color:#0A66C2;cursor:pointer}
+.vid{width:16px;height:16px;border-radius:50%;background:#0A66C2;display:inline-flex;align-items:center;justify-content:center}
+.vid i{font-size:8px;color:#fff}
+.flag-badge{display:inline-flex;align-items:flex-end;position:relative;margin-left:1px}
+.flag-badge img{width:18px;height:13px;object-fit:cover;border-radius:2px;border:1px solid rgba(0,0,0,.15);display:block}
+.flag-badge .mk{position:absolute;bottom:-4px;right:-4px;width:11px;height:11px}
+.verif-recr{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:#0C5C2E;background:#D4EDDA;border:1px solid #A8D5B5;border-radius:9px;padding:1px 6px;letter-spacing:.03em;text-transform:uppercase;margin-left:3px}
+.verif-recr i{font-size:9px}
+.pb-role{font-size:12.5px;color:#666;margin-top:2px}
+.pb-meta{font-size:11.5px;color:#888;margin-top:3px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.pb-actions{display:flex;gap:6px;flex-shrink:0}
+.pb-btn{background:#fff;border:1.5px solid #0A66C2;color:#0A66C2;border-radius:18px;padding:5px 13px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px}
+.pb-btn i{font-size:13px}
+
+/* Body sections */
+.body-section{padding:18px 22px;border-top:1px solid #f0f0f0}
+.body-section h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.about-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.about-pill{display:flex;align-items:center;gap:7px;background:#F3F2EF;border:1px solid #e0e0e0;border-radius:8px;padding:7px 12px;font-size:12.5px;color:#444}
+.about-pill i{font-size:14px;color:#0A66C2}
+.about-pill .lbl{color:#888;font-size:11px;display:block}
+.about-pill .val{font-weight:600;font-size:12.5px;display:block;line-height:1.2}
+.about-pill .pill-text{display:flex;flex-direction:column}
+
+.desc{font-size:14px;color:#333;line-height:1.65}
+.desc p{margin-bottom:10px}
+.desc h4{font-size:14px;font-weight:600;margin:14px 0 6px;color:#191919}
+.desc ul{margin:6px 0 12px 22px;padding:0}
+.desc li{margin-bottom:5px}
+
+.skill-chip{display:inline-flex;align-items:center;font-size:12.5px;padding:5px 12px;border-radius:20px;border:1px solid #e0e0e0;color:#444;margin:3px 3px 3px 0;background:#fff}
+
+/* Sidebar */
+.side-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:16px;margin-bottom:12px}
+.side-card h3{font-size:14px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.side-card h3 i{color:#0A66C2;font-size:15px}
+.co-row{display:flex;align-items:center;gap:11px}
+.co-logo{width:46px;height:46px;border-radius:8px;background:#0078D4;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0;font-size:13px}
+.co-meta{font-size:12.5px;color:#666}
+.co-name{font-size:14.5px;font-weight:600;color:#191919;display:flex;align-items:center;gap:5px}
+.co-stat{display:flex;justify-content:space-between;font-size:12.5px;padding:8px 0;border-top:1px solid #f2f2f2}
+.co-stat:first-of-type{border-top:none;padding-top:10px}
+.co-stat .lab{color:#888}
+.co-stat .val{font-weight:600;color:#191919}
+
+/* Intent score gauge */
+.intent-wrap{display:flex;flex-direction:column;align-items:center;padding:8px 0 4px}
+.intent-formula{font-size:11px;color:#666;text-align:center;line-height:1.55;margin-top:6px;padding:8px 10px;background:#F6F8F4;border:1px solid #DEE6D6;border-radius:6px}
+.intent-formula b{color:#0C5C2E}
+
+.related-job{display:flex;gap:10px;padding:9px 0;border-top:1px solid #f2f2f2;cursor:pointer}
+.related-job:first-of-type{border-top:none;padding-top:4px}
+.rj-logo{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:10px;flex-shrink:0}
+.rj-info{flex:1;min-width:0}
+.rj-title{font-size:12.5px;font-weight:600;color:#0A66C2;line-height:1.3}
+.rj-co{font-size:11.5px;color:#666;margin-top:1px}
+.rj-meta{font-size:11px;color:#999;margin-top:2px}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="shield-green"><path d="M12 1.5 L21 5 V11.5 C21 16.5 17 20.5 12 22.8 C7 20.5 3 16.5 3 11.5 V5 Z" fill="#1E9E54" stroke="#fff" stroke-width="1.7"/><path d="M7.6 12 l2.9 2.9 l5.6 -6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+</svg>
+
+<h2 class="sr-only">BelugaJobs job detail view for Microsoft Backend Engineer role posted by Diana Reeves with verified recruiter badge, full description, company sidebar, Intent Score, and related jobs</h2>
+
+<div class="nav">
+  <div class="nav-logo"><div class="nav-logo-mark">🐋</div> BelugaJobs</div>
+  <div class="nav-search"><i class="ti ti-search" aria-hidden="true"></i> Search people, jobs, companies…</div>
+  <div class="nav-tabs">
+    <div class="ntab"><i class="ti ti-home" aria-hidden="true"></i> Home</div>
+    <div class="ntab"><i class="ti ti-users" aria-hidden="true"></i> Network</div>
+    <div class="ntab active"><i class="ti ti-briefcase" aria-hidden="true"></i> Jobs</div>
+    <div class="ntab"><i class="ti ti-message" aria-hidden="true"></i> Messages <span class="nbadge">2</span></div>
+    <div class="ntab"><i class="ti ti-bell" aria-hidden="true"></i> Alerts</div>
+    <div class="nav-avatar">JO</div>
+  </div>
+</div>
+
+<div style="background:#F3F2EF;padding-bottom:24px">
+
+<div class="crumb">
+  <a>Jobs</a> <i class="ti ti-chevron-right"></i>
+  <a>Software Engineer · United States</a> <i class="ti ti-chevron-right"></i>
+  <span>Backend Engineer — Azure AI</span>
+</div>
+
+<div class="page">
+
+  <div>
+    <div class="card">
+      <div class="job-hero">
+        <div class="jh-top">
+          <div class="jh-logo">▦</div>
+          <div class="jh-info">
+            <div class="jh-title">Backend Engineer — Azure AI</div>
+            <div class="jh-co-row">
+              <span class="jh-co">Microsoft</span>
+              <span class="ver-emp"><i class="ti ti-rosette-discount-check"></i> Verified employer</span>
+            </div>
+            <div class="jh-loc">
+              <i class="ti ti-map-pin" style="font-size:14px"></i> Remote (United States)
+              <span class="dot">·</span> Posted 1 day ago
+              <span class="dot">·</span> <span style="color:#0C5C2E;font-weight:500">412 applicants</span>
+            </div>
+            <div class="jh-stats">
+              <span class="stat"><i class="ti ti-briefcase"></i> Full-time</span>
+              <span class="stat"><i class="ti ti-stars"></i> Mid–Senior level</span>
+              <span class="stat"><i class="ti ti-home"></i> Remote</span>
+              <span class="stat"><i class="ti ti-currency-dollar"></i> $160k–$220k / yr</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="jh-actions">
+          <button class="bprimary"><i class="ti ti-send"></i> Easy Apply</button>
+          <button class="bsecondary"><i class="ti ti-external-link"></i> Apply on company site</button>
+          <button class="bicon" title="Save"><i class="ti ti-bookmark"></i></button>
+          <button class="bicon" title="Share"><i class="ti ti-share-3"></i></button>
+        </div>
+      </div>
+
+      <div class="match-banner">
+        <i class="ti ti-circle-check"></i>
+        <img src="https://flagcdn.com/w40/us.png" alt="US">
+        <span><strong>Matches your work authorization.</strong> You're eligible to apply — your US work auth is on file.</span>
+      </div>
+
+      <div class="posted-by">
+        <div class="pb-label">Posted by</div>
+        <div class="pb-card">
+          <div class="pb-av">DR</div>
+          <div class="pb-info">
+            <div class="pb-name-row">
+              <span class="pb-name">Diana Reeves</span>
+              <div class="vid"><i class="ti ti-check"></i></div>
+              <span class="flag-badge"><img src="https://flagcdn.com/w40/us.png" alt="US"><svg class="mk" viewBox="0 0 24 24"><use href="#shield-green"/></svg></span>
+              <span class="verif-recr"><i class="ti ti-shield-check"></i> Verified recruiter</span>
+            </div>
+            <div class="pb-role">Senior Talent Partner · Microsoft</div>
+            <div class="pb-meta"><i class="ti ti-building" style="font-size:12px;color:#888"></i> 4 yrs at Microsoft <span style="color:#bbb">·</span> <i class="ti ti-briefcase" style="font-size:12px;color:#888"></i> 18 jobs posted (rolling 365d) <span style="color:#bbb">·</span> Typically replies in 2 days</div>
+          </div>
+          <div class="pb-actions">
+            <button class="pb-btn"><i class="ti ti-user"></i> View profile</button>
+            <button class="pb-btn"><i class="ti ti-message"></i> Message</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="body-section">
+        <h3>About the role</h3>
+        <div class="about-pills">
+          <div class="about-pill"><i class="ti ti-briefcase"></i><div class="pill-text"><span class="lbl">Employment</span><span class="val">Full-time</span></div></div>
+          <div class="about-pill"><i class="ti ti-stars"></i><div class="pill-text"><span class="lbl">Experience</span><span class="val">Mid–Senior</span></div></div>
+          <div class="about-pill"><i class="ti ti-home"></i><div class="pill-text"><span class="lbl">Workplace</span><span class="val">Remote</span></div></div>
+          <div class="about-pill"><i class="ti ti-currency-dollar"></i><div class="pill-text"><span class="lbl">Salary</span><span class="val">$160k–$220k</span></div></div>
+          <div class="about-pill"><i class="ti ti-files"></i><div class="pill-text"><span class="lbl">Sponsorship</span><span class="val">Not offered</span></div></div>
+        </div>
+
+        <div class="desc">
+          <p>Microsoft is hiring a Backend Engineer to join the Azure AI team. You'll work on the distributed inference layer that powers our customer-facing AI products — designing systems that process millions of requests per minute across global regions.</p>
+
+          <h4>What you'll do</h4>
+          <ul>
+            <li>Design and ship backend services in C# and Rust running on Azure Kubernetes Service</li>
+            <li>Improve latency and throughput of our model-serving infrastructure</li>
+            <li>Partner with the ML platform team to deploy new models to production</li>
+            <li>Mentor junior engineers and contribute to engineering culture</li>
+          </ul>
+
+          <h4>What we're looking for</h4>
+          <ul>
+            <li>5+ years of backend experience at scale</li>
+            <li>Strong fundamentals in distributed systems and concurrency</li>
+            <li>Experience with at least one of: Kubernetes, gRPC, message queues</li>
+            <li>Familiarity with ML inference workloads is a plus</li>
+          </ul>
+
+          <h4>Benefits</h4>
+          <ul>
+            <li>Comprehensive medical, dental, and vision coverage</li>
+            <li>Generous PTO and parental leave</li>
+            <li>$10k/year learning & development budget</li>
+            <li>Stock grants and ESPP</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="body-section">
+        <h3>Skills</h3>
+        <span class="skill-chip">C#</span><span class="skill-chip">Rust</span><span class="skill-chip">Azure</span>
+        <span class="skill-chip">Kubernetes</span><span class="skill-chip">gRPC</span><span class="skill-chip">Distributed systems</span>
+        <span class="skill-chip">REST APIs</span><span class="skill-chip">PostgreSQL</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="side-card">
+      <h3><i class="ti ti-building"></i> About the employer</h3>
+      <div class="co-row">
+        <div class="co-logo">▦</div>
+        <div class="co-meta">
+          <div class="co-name">Microsoft <span class="ver-emp"><i class="ti ti-rosette-discount-check"></i> Verified</span></div>
+          <div>Software & Cloud Computing</div>
+        </div>
+      </div>
+      <div class="co-stat"><span class="lab">Headquarters</span><span class="val">Redmond, WA</span></div>
+      <div class="co-stat"><span class="lab">Employees</span><span class="val">220,000+</span></div>
+      <div class="co-stat"><span class="lab">Followers</span><span class="val">24M</span></div>
+      <div class="co-stat"><span class="lab">Open jobs</span><span class="val">2,184</span></div>
+      <button class="bsecondary" style="width:100%;justify-content:center;margin-top:10px"><i class="ti ti-plus"></i> Follow company</button>
+    </div>
+
+    <div class="side-card">
+      <h3><i class="ti ti-target"></i> Intent Score</h3>
+      <div class="intent-wrap">
+        <svg width="108" height="108" viewBox="0 0 128 128">
+          <circle cx="64" cy="64" r="52" fill="none" stroke="#EAE8E1" stroke-width="11"/>
+          <circle cx="64" cy="64" r="52" fill="none" stroke="#1E9E54" stroke-width="11" stroke-linecap="round" stroke-dasharray="287.5 326.7" transform="rotate(-90 64 64)"/>
+          <text x="64" y="62" text-anchor="middle" font-size="32" font-weight="700" fill="#1E9E54">88</text>
+          <text x="64" y="82" text-anchor="middle" font-size="12" fill="#999">/ 100</text>
+        </svg>
+        <div style="font-size:11.5px;color:#888;text-align:center;margin-top:-4px">High trust — postings reliably result in hires</div>
+      </div>
+      <div class="intent-formula"><b>How it's calculated:</b> 1,923 verified hires ÷ 2,184 jobs posted, rolling 365 days.</div>
+    </div>
+
+    <div class="side-card">
+      <h3><i class="ti ti-briefcase"></i> More from Microsoft</h3>
+      <div class="related-job">
+        <div class="rj-logo" style="background:#0078D4">▦</div>
+        <div class="rj-info">
+          <div class="rj-title">Senior Frontend Engineer — Teams</div>
+          <div class="rj-co">Microsoft</div>
+          <div class="rj-meta">Remote (US) · $155k–$210k</div>
+        </div>
+      </div>
+      <div class="related-job">
+        <div class="rj-logo" style="background:#0078D4">▦</div>
+        <div class="rj-info">
+          <div class="rj-title">ML Engineer — Copilot Platform</div>
+          <div class="rj-co">Microsoft</div>
+          <div class="rj-meta">Hybrid · Redmond, WA · $175k–$240k</div>
+        </div>
+      </div>
+      <div class="related-job">
+        <div class="rj-logo" style="background:#0078D4">▦</div>
+        <div class="rj-info">
+          <div class="rj-title">Site Reliability Engineer</div>
+          <div class="rj-co">Microsoft</div>
+          <div class="rj-meta">Remote (US) · $145k–$200k</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>
